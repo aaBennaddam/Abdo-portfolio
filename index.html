@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Abdelaziz Bennaddam — Portfolio</title>
-<meta name="description" content="Portfolio of Abdelaziz Bennaddam, Computer Science and Information Security student at John Jay College and an aspiring networking engineer looking for CS internship opportunities in computer networks and security.">
+<title>Abdelaziz Amine Bennaddam — Portfolio</title>
+<meta name="description" content="Portfolio of Abdelaziz Amine Bennaddam, Computer Science and Information Security student at John Jay College and an aspiring networking engineer looking for CS internship opportunities in computer networks and security.">
 <style>
   :root{
     --bg:#ffffff;
@@ -177,6 +177,13 @@
     font-family:var(--mono);color:var(--accent);
     font-size:.85rem;margin:0 0 10px;
   }
+  .site-map{
+    font-family:var(--mono);font-size:.9rem;line-height:1.7;
+    background:var(--accent-soft);border-radius:12px;
+    padding:14px 16px;margin:14px 0 16px;
+  }
+  .site-map b{color:var(--navy);font-weight:700}
+  @media (prefers-color-scheme: dark){ .site-map b{color:#bfe9f2} }
   .unit-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:4px 0 2px}
   .unit-toggle button{
     font-family:var(--mono);font-size:.88rem;font-weight:700;
@@ -240,6 +247,34 @@
   }
   .gate-formula{font-family:var(--mono);font-size:.95rem;margin:0}
   .gate-formula b{color:var(--accent)}
+
+  /* Chatbot demo */
+  .chat-demo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0 8px}
+  .chat-demo .try{font-weight:700;margin:0 0 12px}
+  .chat-bubble{background:var(--accent-soft);border-radius:14px 14px 14px 4px;padding:12px 16px;margin:0 0 14px;max-width:34em}
+  .chat-opts{display:flex;flex-wrap:wrap;gap:8px}
+  .chat-opts button{
+    font-family:var(--sans);font-size:.95rem;font-weight:600;cursor:pointer;
+    background:var(--bg);color:var(--ink);border:1px solid var(--line);
+    border-radius:999px;min-height:40px;padding:8px 16px;
+  }
+  .chat-opts button:hover{border-color:var(--accent)}
+  .chat-opts button.right{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chat-opts button.wrong{opacity:.55}
+  @media (prefers-color-scheme: dark){
+    .chat-opts button.right{background:var(--accent-bright);border-color:var(--accent-bright);color:#06222b}
+  }
+  .chat-result{font-family:var(--mono);font-size:.9rem;color:var(--accent);margin:12px 0 0;min-height:1.5em}
+  .project-link{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;
+    margin-top:14px;padding:9px 18px;border-radius:9px;
+    background:var(--navy);color:#fff;text-decoration:none;font-weight:700;
+  }
+  .project-link:hover{background:var(--navy-2)}
+  @media (prefers-color-scheme: dark){
+    .project-link{background:var(--accent-bright);color:#06222b}
+    .project-link:hover{background:var(--accent-bright);filter:brightness(1.08)}
+  }
 
   /* Experience / education: node timeline */
   .timeline{position:relative;margin-left:5px;padding-left:26px}
@@ -336,7 +371,7 @@
 
   <div class="wrap">
     <p class="status"><span class="dot-live" aria-hidden="true"></span>open to CS internships &middot; networks &amp; security</p>
-    <h1 class="name">Abdelaziz Bennaddam<span class="cursor" aria-hidden="true"></span></h1>
+    <h1 class="name">Abdelaziz Amine Bennaddam<span class="cursor" aria-hidden="true"></span></h1>
     <p class="role">Computer Science &amp; Information Security student at <strong>John Jay College</strong></p>
     <p class="role">Aspiring <span class="hl">networking engineer</span> &middot; I like how computers connect, and how to keep those connections safe.</p>
     <p class="meta">
@@ -384,11 +419,34 @@
   <section id="about">
     <h2>About Me</h2>
     <p class="lede">I am a Computer Science &amp; Information Security student at John Jay College, and I want to become a networking engineer. I am looking for a CS internship where I can learn more about computer networks and security. I like programming, solving problems step by step, and learning how computers work and connect — from algorithms and code down to the systems, networks, and security underneath.</p>
-    <p>Before and during my studies, I worked in recruitment and customer service. That work taught me how to communicate with people, manage my time, and stay calm and work hard under pressure. I bring the same habits to my classes, to programming, and to troubleshooting: I stay patient, I check one step at a time, and I finish what I start.</p>
+    <p>I also did an IT assistant internship, where I helped set up computers, fix everyday problems, and check network connections. Before and during my studies, I also worked in recruitment and customer service. That work taught me how to communicate with people, manage my time, and stay calm and work hard under pressure. I bring the same habits to my classes, to programming, and to troubleshooting: I stay patient, I check one step at a time, and I finish what I start.</p>
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
+
+    <article class="project">
+      <h3>Security+ Practice Chatbot</h3>
+      <p class="kind">security &middot; HTML &middot; JavaScript</p>
+      <p>I built a chatbot to practice security questions. It has a quiz mode, a learn mode, and it keeps my score. In learn mode, I can type a question and the chatbot matches it to the closest question in its bank and shows the answer. It is one HTML file, so it runs in the browser with no server.</p>
+      <ul>
+        <li>Quiz mode: practice questions with a running score</li>
+        <li>Learn mode: type a question, get the matched answer</li>
+        <li>Built with HTML, CSS, and JavaScript</li>
+      </ul>
+
+      <div class="chat-demo">
+        <p class="try">Try one question, like in quiz mode:</p>
+        <p class="chat-bubble">An email pretends to be from your bank and asks you to log in through its link. What is this attack called?</p>
+        <div class="chat-opts" id="chatOpts">
+          <button type="button" data-right="false">Malware</button>
+          <button type="button" data-right="true">Phishing</button>
+          <button type="button" data-right="false">Firewall</button>
+        </div>
+        <p class="chat-result" id="chatResult" aria-live="polite">score: 0 / 1</p>
+      </div>
+      <a class="project-link" href="chatbot.html" target="_blank" rel="noopener">Try the chatbot &rarr;</a>
+    </article>
 
     <article class="project">
       <h3>MIPS Temperature Sensor Program</h3>
@@ -413,6 +471,20 @@
         <li>Average, maximum, and minimum calculated in assembly</li>
         <li>Anomalies counted and reported</li>
       </ul>
+    </article>
+
+    <article class="project">
+      <h3>Retail Store Database Design</h3>
+      <p class="kind">database design &middot; ER diagram &middot; normalization</p>
+      <p>I designed a database for a retail store. It stores information about customers, products, orders, order details, suppliers, and payments, so the store can keep its sales and stock organized in one place.</p>
+      <p class="site-map" aria-label="Tables in the database"><b>customers</b> &rarr; orders &rarr; order details &rarr; products<br><b>suppliers</b> &rarr; products &nbsp;&middot;&nbsp; <b>orders</b> &rarr; payments</p>
+      <ul>
+        <li>ER diagram showing the tables and how they connect</li>
+        <li>Primary keys and foreign keys to link the tables</li>
+        <li>One-to-many relationships, like one customer with many orders</li>
+        <li>Normalization in 1NF, 2NF, and 3NF, so data is not repeated</li>
+      </ul>
+      <a class="project-link" href="database-project.pdf" target="_blank" rel="noopener">Open database project PDF &rarr;</a>
     </article>
 
     <article class="project">
@@ -446,11 +518,24 @@
         </div>
       </div>
     </article>
+
+    <article class="project">
+      <h3>Video Game Addiction Awareness Website</h3>
+      <p class="kind">web project &middot; HTML &middot; NetBeans</p>
+      <p>I built a small website in NetBeans about video game addiction. It has pages for the causes, the effects, prevention, and solutions, with images on the pages.</p>
+      <p class="site-map" aria-label="Pages in the website"><b>home</b> &rarr; causes &rarr; effects &rarr; prevention &rarr; solutions</p>
+      <p>This project taught me how to structure HTML and organize the pages of a website so a visitor can move through the topic step by step.</p>
+    </article>
   </section>
 
   <section id="experience">
     <h2>Experience</h2>
     <div class="timeline">
+      <div class="entry">
+        <h3>IT Assistant Intern</h3>
+        <p>I helped take care of the computers in a workplace. I documented 82 computers and helped resolve 72 troubleshooting issues. I installed and configured software, set up Windows and drivers, helped with printer setup and connectivity, and checked network connectivity problems. I also wrote the computer information, the problems, and the fix status in a spreadsheet so the work could be sent as tickets and followed up.</p>
+        <p>I also worked on a Green Jobs &amp; Social Media project. I researched green jobs, helped make a flyer and a display board, and talked with 16 people at a tech expo about the jobs and how to sign up.</p>
+      </div>
       <div class="entry">
         <h3>Virtual Sales Assistant</h3>
         <p>Helped customers online, answered questions, and explained products clearly. This work improved my communication and my patience with people.</p>
@@ -487,12 +572,16 @@
           <li class="mono">TCP/IP</li>
           <li>Computer networks</li>
           <li>Basic network troubleshooting</li>
+          <li>Windows and driver setup</li>
+          <li>Printer setup and connectivity</li>
+          <li>Computer documentation and tickets</li>
           <li class="mono">C++</li>
           <li class="mono">Python</li>
           <li>Algorithms</li>
           <li>Computer architecture and systems</li>
           <li>Information security basics</li>
           <li class="mono">MIPS assembly</li>
+          <li class="mono">HTML / JavaScript</li>
           <li>Microsoft Office</li>
         </ul>
       </div>
@@ -520,7 +609,8 @@
 
   <section id="contact" class="contact">
     <h2>Contact</h2>
-    <p>Astoria, New York<br>
+    <p><strong>Abdelaziz Amine Bennaddam</strong><br>
+    Astoria, New York<br>
     <a href="mailto:abdou.bennaddam@gmail.com">abdou.bennaddam@gmail.com</a><br>
     <a href="https://github.com/aaBennaddam">github.com/aaBennaddam</a></p>
     <a class="email-btn" href="mailto:abdou.bennaddam@gmail.com">Send me an email</a>
@@ -531,7 +621,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Abdelaziz Bennaddam &middot; Computer Science &amp; Information Security, John Jay College &middot; Astoria, New York</p>
+    <p>Abdelaziz Amine Bennaddam &middot; Computer Science &amp; Information Security, John Jay College &middot; Astoria, New York</p>
     <p class="mono">packet delivered. thanks for visiting.</p>
   </div>
 </footer>
@@ -639,6 +729,22 @@
     updateGate();
   });
   updateGate();
+
+  /* ---- Chatbot demo question ---- */
+  var chatOpts = document.querySelectorAll("#chatOpts button");
+  var chatResult = document.getElementById("chatResult");
+  for (var c = 0; c < chatOpts.length; c++) {
+    chatOpts[c].addEventListener("click", function () {
+      var right = this.getAttribute("data-right") === "true";
+      for (var k = 0; k < chatOpts.length; k++) {
+        chatOpts[k].classList.toggle("right", chatOpts[k].getAttribute("data-right") === "true");
+        chatOpts[k].classList.toggle("wrong", chatOpts[k] !== this && chatOpts[k].getAttribute("data-right") !== "true");
+      }
+      chatResult.textContent = right
+        ? "correct — phishing. score: 1 / 1"
+        : "not quite — the answer is phishing. score: 0 / 1";
+    });
+  }
 })();
 </script>
 </body>
