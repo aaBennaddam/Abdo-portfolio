@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111214'/><circle cx='16' cy='16' r='6' fill='%23f59e0b'/></svg>">
+  <title>SY0-701 Exam Chatbot — Abdelaziz Amine Bennaddam</title>
+  <meta name="description" content="CompTIA Security+ SY0-701 Exam Practice Chatbot built by Abdelaziz Amine Bennaddam.">
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & THEME SYSTEM (Graphite + Hardware Amber)
+       ========================================================================== */
+    :root,
+    html[data-theme="dark"] {
+      --bg: #111214;
+      --bg-glow: radial-gradient(circle at 80% 10%, rgba(245, 158, 11, 0.13) 0%, rgba(17, 18, 20, 0) 52%);
+      --grid-line: rgba(245, 158, 11, 0.04);
+      --surface: #17191d;
+      --panel: #1f2228;
+      --panel-hover: #262a31;
+      --glass: rgba(17, 18, 20, 0.86);
+      --ink: #e5e7eb;
+      --ink-strong: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2d313a;
+      --border-strong: #3b404c;
+      --accent: #f59e0b;
+      --accent-bright: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-glow: rgba(245, 158, 11, 0.32);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --ok-border: rgba(16, 185, 129, 0.5);
+      --err: #ef4444;
+      --err-soft: rgba(239, 68, 68, 0.14);
+      --err-border: rgba(239, 68, 68, 0.5);
+      --btn-ink: #111214;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.58);
+      --sans: "Avenir Next", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f5f5f4;
+      --bg-glow: radial-gradient(circle at 80% 10%, rgba(217, 119, 6, 0.1) 0%, rgba(245, 245, 244, 0) 52%);
+      --grid-line: rgba(217, 119, 6, 0.05);
+      --surface: #ffffff;
+      --panel: #f3f2ef;
+      --panel-hover: #eae8e3;
+      --glass: rgba(245, 245, 244, 0.9);
+      --ink: #18181b;
+      --ink-strong: #09090b;
+      --muted: #52525b;
+      --border: #e4e2dd;
+      --border-strong: #d4d1ca;
+      --accent: #d97706;
+      --accent-bright: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-glow: rgba(217, 119, 6, 0.22);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --ok-border: rgba(5, 150, 105, 0.45);
+      --err: #dc2626;
+      --err-soft: rgba(220, 38, 38, 0.12);
+      --err-border: rgba(220, 38, 38, 0.45);
+      --btn-ink: #ffffff;
+      --shadow: 0 18px 42px rgba(24, 24, 27, 0.1);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6faf8;
+      --bg-glow: radial-gradient(circle at 80% 10%, rgba(5, 150, 105, 0.1) 0%, rgba(246, 250, 248, 0) 52%);
+      --grid-line: rgba(5, 150, 105, 0.055);
+      --surface: #ffffff;
+      --panel: #edf5f1;
+      --panel-hover: #e2efe8;
+      --glass: rgba(246, 250, 248, 0.9);
+      --ink: #111c17;
+      --ink-strong: #08120d;
+      --muted: #4e6359;
+      --border: #cfe0d7;
+      --border-strong: #b4cbbd;
+      --accent: #059669;
+      --accent-bright: #10b981;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --accent-glow: rgba(5, 150, 105, 0.22);
+      --amber: #d97706;
+      --amber-bright: #f59e0b;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --btn-ink: #ffffff;
+      --shadow: 0 18px 42px rgba(16, 26, 21, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        var(--bg-glow),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      line-height: 1.55;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       2. TOP UTILITY BAR
+       ========================================================================== */
+    .top-utility {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+
+    .back-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+    }
+
+    .utility-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulseLive 2.2s ease-in-out infinite;
+      flex: none;
+    }
+
+    @keyframes pulseLive {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .port-tag {
+      color: var(--accent-bright);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-bright);
+    }
+
+    /* ==========================================================================
+       3. MAIN CHAT CONSOLE CONTAINER
+       ========================================================================== */
+    .chat-container {
+      width: 100%;
+      max-width: 860px;
+      height: min(760px, calc(100dvh - 82px));
+      min-height: 500px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Chat Header */
+    .chat-header {
+      background: linear-gradient(160deg, var(--panel) 0%, var(--surface) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .header-center {
+      text-align: center;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .quit-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--err-soft);
+      color: var(--err);
+      border: 1px solid var(--err-border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .quit-btn:hover {
+      background: var(--err);
+      color: #ffffff;
+      border-color: var(--err);
+    }
+
+    .quit-btn:hover {
+      background: var(--amber);
+      color: #04130c;
+      border-color: var(--amber);
+    }
+
+    .chat-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink-strong);
+      margin: 0;
+    }
+
+    .chat-subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .author-badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .live-score-pill {
+      display: none;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       4. MESSAGES AREA
+       ========================================================================== */
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      max-width: 86%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      word-wrap: break-word;
+      animation: slideIn 0.24s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bot-message {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      align-self: flex-start;
+      border-bottom-left-radius: 5px;
+    }
+
+    .bot-message.status-ok {
+      border-color: var(--ok-border);
+      background: var(--ok-soft);
+      color: var(--ink-strong);
+    }
+
+    .bot-message.status-warn {
+      border-color: var(--err-border);
+      background: var(--err-soft);
+      color: var(--ink-strong);
+    }
+
+    .bot-message.status-warn {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: var(--amber-soft);
+      color: var(--ink-strong);
+    }
+
+    .user-message {
+      background: var(--accent);
+      color: var(--btn-ink);
+      font-weight: 600;
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+    }
+
+    .q-header {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      color: var(--ink-strong);
+      font-size: 0.98rem;
+      margin-bottom: 14px;
+    }
+
+    /* Score telemetry bar */
+    .score-display {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      padding: 9px 14px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    /* Buttons */
+    .mode-selection {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .mode-btn,
+    .action-btn {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-btn.primary,
+    .action-btn.primary {
+      background: var(--accent);
+      color: var(--btn-ink);
+    }
+
+    .mode-btn.primary:hover,
+    .action-btn.primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .mode-btn.outline {
+      background: var(--surface);
+      color: var(--accent-bright);
+      border-color: var(--accent);
+    }
+
+    .mode-btn.outline:hover {
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.amber-outline {
+      background: transparent;
+      color: var(--err);
+      border-color: var(--err);
+    }
+
+    .action-btn.amber-outline:hover {
+      background: var(--err-soft);
+    }
+
+    .action-btn.amber-solid {
+      background: var(--err);
+      color: #ffffff;
+    }
+
+    .action-btn.amber-solid:hover {
+      filter: brightness(1.08);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      font-family: var(--sans);
+      font-size: 0.93rem;
+      font-weight: 500;
+      line-height: 1.45;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink-strong);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.opt-correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ink-strong);
+      font-weight: 700;
+    }
+
+    .option-btn.opt-wrong {
+      background: var(--err-soft);
+      border-color: var(--err);
+      color: var(--err);
+      font-weight: 700;
+    }
+
+    .option-btn.opt-dim {
+      opacity: 0.55;
+    }
+
+    .question-suggestions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .refresh-btn {
+      align-self: flex-start;
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .refresh-btn:hover {
+      background: var(--accent);
+      color: var(--btn-ink);
+    }
+
+    .option-btn.opt-wrong {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber-bright);
+      font-weight: 700;
+    }
+
+    .option-btn.opt-dim {
+      opacity: 0.55;
+    }
+
+    .question-suggestions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .refresh-btn {
+      align-self: flex-start;
+      margin-top: 6px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--amber-soft);
+      color: var(--amber-bright);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .refresh-btn:hover {
+      background: var(--amber);
+      color: #04130c;
+    }
+
+    /* ==========================================================================
+       5. INPUT SECTION & FOOTER STRIP
+       ========================================================================== */
+    .input-section {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+      display: none;
+    }
+
+    .input-container {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .message-input {
+      flex: 1;
+      padding: 11px 16px;
+      background: var(--surface);
+      color: var(--ink-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .message-input::placeholder {
+      color: var(--muted);
+    }
+
+    .message-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .send-btn {
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 11px 20px;
+      background: var(--accent);
+      color: var(--btn-ink);
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .send-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .console-footer {
+      padding: 9px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       6. QUIT CONFIRMATION MODAL
+       ========================================================================== */
+    .confirmation-modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(4, 8, 6, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 26px 24px;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-content h3 {
+      font-size: 1.08rem;
+      color: var(--ink-strong);
+      margin-bottom: 6px;
+    }
+
+    .modal-content p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    /* ==========================================================================
+       7. RESPONSIVE ADJUSTMENTS
+       ========================================================================== */
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      .chat-container { height: calc(100dvh - 76px); border-radius: 16px; }
+      .chat-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 14px 16px;
+        gap: 8px;
+      }
+      .header-left,
+      .header-right {
+        justify-content: center;
+      }
+      .message { max-width: 94%; padding: 13px 15px; }
+      .chat-messages { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="top-utility">
+    <a class="back-pill" href="index.html">&larr; Back to Portfolio</a>
+    <div class="utility-right">
+      <div class="status-pill">
+        <span class="dot-live" aria-hidden="true"></span>
+        <span class="port-tag">:443 / SEC+</span>
+        <span>&middot; SY0-701 &middot; 90 QUESTIONS</span>
+      </div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle Light/Dark theme" title="Switch theme">
+        ☀ Light
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Chat Console -->
+  <div class="chat-container">
+    <header class="chat-header">
+      <div class="header-left">
+        <button class="quit-btn" id="quitBtn" type="button" onclick="showQuitConfirmation()">&larr; Quit</button>
+      </div>
+      <div class="header-center">
+        <h1 class="chat-title">SY0-701 Exam Chatbot</h1>
+        <p class="chat-subtitle">CompTIA Security+ Practice Console &middot; Built by Abdelaziz Amine Bennaddam</p>
+        <div class="author-badge">Computer Science &amp; Information Security</div>
+      </div>
+      <div class="header-right">
+        <div class="live-score-pill" id="liveScorePill">SCORE: 0 / 0</div>
+      </div>
+    </header>
+
+    <div class="chat-messages" id="chatMessages" aria-live="polite">
+      <div class="message bot-message">
+        <p>Hi! I'm your exam learning assistant! Select an option to continue!</p>
+        <div class="mode-selection">
+          <button class="mode-btn primary" type="button" onclick="startQuiz()">[QUIZ] Quiz Mode</button>
+          <button class="mode-btn outline" type="button" onclick="startLearn()">[LEARN] Learn Mode</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-section" id="inputSection">
+      <div class="input-container">
+        <input type="text" class="message-input" id="messageInput" placeholder="Ask me anything about the exam..." onkeypress="handleKeyPress(event)">
+        <button class="send-btn" type="button" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <div class="console-footer">
+      Abdelaziz Amine Bennaddam &middot; SY0-701 Security+ Practice Chatbot &middot; Single-File Client App
+    </div>
+
+    <!-- Quit Confirmation Modal -->
+    <div class="confirmation-modal" id="confirmationModal" role="dialog" aria-modal="true" aria-labelledby="quitTitle">
+      <div class="modal-content">
+        <h3 id="quitTitle">Are you sure you want to quit?</h3>
+        <p>Your progress will be lost.</p>
+        <div class="modal-buttons">
+          <button class="action-btn amber-solid" type="button" onclick="confirmQuit()">Yes, Quit</button>
+          <button class="action-btn primary" type="button" onclick="hideQuitConfirmation()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       THEME SYNC WITH PORTFOLIO (localStorage key: abdo-theme)
+       ========================================================================= */
+    (function initTheme() {
+      const rootEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      function syncThemeLabel() {
+        const isDark = rootEl.getAttribute('data-theme') === 'dark';
+        themeToggle.textContent = isDark ? '☀ Light' : '☾ Dark';
+      }
+      let saved = null;
+      try { saved = localStorage.getItem('abdo-theme'); } catch (e) {}
+      if (saved === 'light' || saved === 'dark') {
+        rootEl.setAttribute('data-theme', saved);
+      }
+      syncThemeLabel();
+      themeToggle.addEventListener('click', function () {
+        const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        rootEl.setAttribute('data-theme', next);
+        try { localStorage.setItem('abdo-theme', next); } catch (e) {}
+        syncThemeLabel();
+      });
+    })();
+
+    /* =========================================================================
+       SY0-701 QUESTION BANK (COMPLETE)
+       ========================================================================= */
+    const questionBank = [
+      {
+        question: "Which of the following threat actors is the most likely to be hired by a foreign government to attack critical systems located in other countries?",
+        options: ["Hacktivist", "Whistleblower", "Organized crime", "Unskilled attacker"],
+        correct: 2,
+        keywords: ["threat", "actors", "foreign", "government", "organized", "crime"]
+      },
+      {
+        question: "Which of the following is used to add extra complexity before using a one-way data transformation algorithm?",
+        options: ["Key stretching", "Data masking", "Steganography", "Salting"],
+        correct: 3,
+        keywords: ["complexity", "one-way", "transformation", "salting"]
+      },
+      {
+        question: "An employee clicked a link in an email from a payment website that asked the employee to update contact information. The employee entered the log-in information but received a 'page not found' error message. Which of the following types of social engineering attacks occurred?",
+        options: ["Brand impersonation", "Pretexting", "Typosquatting", "Phishing"],
+        correct: 3,
+        keywords: ["email", "link", "social", "engineering", "phishing"]
+      },
+      {
+        question: "An enterprise is trying to limit outbound DNS traffic originating from its internal network. Outbound DNS requests will only be allowed from one device with the IP address 10.50.10.25. Which of the following firewall ACLs will accomplish this goal?",
+        options: ["Access list outbound permit 0.0.0.0/0 0.0.0.0/0 port 53", "Access list outbound permit 0.0.0.0/0 10.50.10.25/32 port 53", "Access list outbound permit 0.0.0.0/0 0.0.0.0/0 port 53", "Access list outbound permit 10.50.10.25/32 0.0.0.0/0 port 53"],
+        correct: 3,
+        keywords: ["DNS", "firewall", "ACL", "outbound", "traffic"]
+      },
+      {
+        question: "A data administrator is configuring authentication for a SaaS application and would like to reduce the number of credentials employees need to maintain. The company prefers to use domain credentials to access new SaaS applications. Which of the following methods would allow this functionality?",
+        options: ["SSO", "LEAP", "MFA", "PEAP"],
+        correct: 0,
+        keywords: ["authentication", "SaaS", "credentials", "SSO", "single sign on"]
+      },
+      {
+        question: "Which of the following scenarios describes a possible business email compromise attack?",
+        options: ["An employee receives a gift card request in an email that has an executive's name in the display field of the email", "Employees who open an email attachment receive messages demanding payment in order to access files", "A service desk employee receives an email from the HR director asking for log-in credentials to a cloud administrator account", "An employee receives an email with a link to a phishing site that is designed to look like the company's email portal"],
+        correct: 0,
+        keywords: ["business", "email", "compromise", "gift", "card", "executive"]
+      },
+      {
+        question: "A company prevented direct access from the database administrators' workstations to the network segment that contains database servers. Which of the following should a database administrator use to access the database servers?",
+        options: ["Jump server", "RADIUS", "HSM", "Load balancer"],
+        correct: 0,
+        keywords: ["database", "administrator", "jump", "server", "access"]
+      },
+      {
+        question: "An organization's internet-facing website was compromised when an attacker exploited a buffer overflow. Which of the following should the organization deploy to best protect against similar attacks in the future?",
+        options: ["NGFW", "WAF", "TLS", "SD-WAN"],
+        correct: 1,
+        keywords: ["website", "buffer", "overflow", "WAF", "web", "application", "firewall"]
+      },
+      {
+        question: "An administrator notices that several users are logging in from suspicious IP addresses. After speaking with the users, the administrator determines that the employees were not logging in from those IP addresses and resets the affected users' passwords. Which of the following should the administrator implement to prevent this type of attack from succeeding in the future?",
+        options: ["Multifactor authentication", "Permissions assignment", "Access management", "Password complexity"],
+        correct: 0,
+        keywords: ["suspicious", "IP", "addresses", "multifactor", "authentication", "MFA"]
+      },
+      {
+        question: "An employee receives a text message that appears to have been sent by the payroll department and is asking for credential verification. Which of the following social engineering techniques are being attempted?",
+        options: ["Typosquatting and Phishing", "Phishing and Smishing", "Impersonation and Smishing", "Vishing and Misinformation"],
+        correct: 2,
+        keywords: ["text", "message", "payroll", "impersonation", "smishing"]
+      },
+      {
+        question: "Several employees received a fraudulent text message from someone claiming to be the Chief Executive Officer (CEO). Which of the following are the best responses to this situation?",
+        options: ["Cancel current employee recognition gift cards and Have the CEO change phone numbers", "Add a smishing exercise to the annual company training and Issue a general email warning to the company", "Conduct a forensic investigation and Implement mobile device management", "Have the CEO change phone numbers and Implement mobile device management"],
+        correct: 1,
+        keywords: ["fraudulent", "text", "CEO", "smishing", "training", "email", "warning"]
+      },
+      {
+        question: "A company is required to use certified hardware when building networks. Which of the following best addresses the risks associated with procuring counterfeit hardware?",
+        options: ["A thorough analysis of the supply chain", "A legally enforceable corporate acquisition policy", "A right to audit clause in vendor contracts and SOWs", "An in-depth penetration test of all suppliers and vendors"],
+        correct: 0,
+        keywords: ["certified", "hardware", "counterfeit", "supply", "chain", "analysis"]
+      },
+      {
+        question: "Which of the following provides the details about the terms of a test with a third-party penetration tester?",
+        options: ["Rules of engagement", "Supply chain analysis", "Right to audit clause", "Due diligence"],
+        correct: 0,
+        keywords: ["penetration", "test", "third-party", "rules", "engagement"]
+      },
+      {
+        question: "A penetration tester begins an engagement by performing port and service scans against the client environment according to the rules of engagement. Which of the following reconnaissance types is the tester performing?",
+        options: ["Active", "Passive", "Defensive", "Offensive"],
+        correct: 0,
+        keywords: ["penetration", "port", "service", "scans", "active", "reconnaissance"]
+      },
+      {
+        question: "Which of the following is required for an organization to properly manage its restore process in the event of system failure?",
+        options: ["IRP", "DRP", "RPO", "SDLC"],
+        correct: 1,
+        keywords: ["restore", "process", "system", "failure", "DRP", "disaster", "recovery"]
+      },
+      {
+        question: "Which of the following vulnerabilities is associated with installing software outside of a manufacturer's approved software repository?",
+        options: ["Jailbreaking", "Memory injection", "Resource reuse", "Side loading"],
+        correct: 3,
+        keywords: ["software", "outside", "manufacturer", "repository", "side", "loading"]
+      },
+      {
+        question: "A security analyst is reviewing logs showing multiple failed login attempts. Which of the following attacks is most likely occurring?",
+        options: ["Password spraying", "Account forgery", "Pass-the-hash", "Brute-force"],
+        correct: 0,
+        keywords: ["logs", "password", "spraying", "attack"]
+      },
+      {
+        question: "An analyst is evaluating the implementation of Zero Trust principles within the data plane. Which of the following would be most relevant for the analyst to evaluate?",
+        options: ["Secured zones", "Subject role", "Adaptive identity", "Threat scope reduction"],
+        correct: 0,
+        keywords: ["zero", "trust", "data", "plane", "secured", "zones"]
+      },
+      {
+        question: "An engineer needs to find a solution that creates an added layer of security by preventing unauthorized access to internal company resources. Which of the following would be the best solution?",
+        options: ["RDP server", "Jump server", "Proxy server", "Hypervisor"],
+        correct: 1,
+        keywords: ["security", "layer", "unauthorized", "access", "jump", "server"]
+      },
+      {
+        question: "A company's web filter is configured to scan the URL for strings and deny access when matches are found. Which of the following search strings should an analyst employ to prohibit access to non-encrypted websites?",
+        options: ["encryption=off", "http://", "www.*.com", ":443"],
+        correct: 1,
+        keywords: ["web", "filter", "URL", "non-encrypted", "http"]
+      },
+      {
+        question: "During a security incident, the security operations team identified sustained network traffic from a malicious IP address. A security analyst is creating an inbound firewall rule to block the IP address from accessing the organization's network. Which of the following fulfills this request?",
+        options: ["access-list inbound deny ip source 0.0.0.0/0 destination 10.1.4.9/32", "access-list inbound deny ip source 10.1.4.9/32 destination 0.0.0.0/0", "access-list inbound permit ip source 10.1.4.9/32 destination 0.0.0.0/0", "access-list inbound permit ip source 0.0.0.0/0 destination 10.1.4.9/32"],
+        correct: 1,
+        keywords: ["security", "incident", "malicious", "IP", "firewall", "rule"]
+      },
+      {
+        question: "A company needs to provide administrative access to internal resources while minimizing the traffic allowed through the security boundary. Which of the following methods is most secure?",
+        options: ["Implementing a bastion host", "Deploying a perimeter network", "Installing a WAF", "Utilizing single sign-on"],
+        correct: 0,
+        keywords: ["administrative", "access", "security", "boundary", "bastion", "host"]
+      },
+      {
+        question: "A security analyst is reviewing alerts in the SIEM related to potential malicious network traffic coming from an employee's corporate laptop. Which of the following logs should the analyst use as a data source?",
+        options: ["Application", "IPS/IDS", "Network", "Endpoint"],
+        correct: 3,
+        keywords: ["SIEM", "malicious", "network", "traffic", "executable", "endpoint", "logs"]
+      },
+      {
+        question: "A cyber operations team informs a security analyst about a new tactic malicious actors are using to compromise networks. SIEM alerts have not yet been configured. Which of the following best describes what the security analyst should do to identify this behavior?",
+        options: ["Digital forensics", "E-discovery", "Incident response", "Threat hunting"],
+        correct: 3,
+        keywords: ["cyber", "operations", "malicious", "actors", "threat", "hunting"]
+      },
+      {
+        question: "A company purchased cyber insurance to address items listed on the risk register. Which of the following strategies does this represent?",
+        options: ["Accept", "Transfer", "Mitigate", "Avoid"],
+        correct: 1,
+        keywords: ["cyber", "insurance", "risk", "register", "transfer"]
+      },
+      {
+        question: "A security administrator would like to protect data on employees' laptops. Which of the following encryption techniques should the security administrator use?",
+        options: ["Partition", "Asymmetric", "Full disk", "Database"],
+        correct: 2,
+        keywords: ["protect", "data", "laptops", "encryption", "full", "disk"]
+      },
+      {
+        question: "Which of the following security control types does an acceptable use policy best represent?",
+        options: ["Detective", "Compensating", "Corrective", "Preventive"],
+        correct: 3,
+        keywords: ["acceptable", "use", "policy", "preventive", "control"]
+      },
+      {
+        question: "An IT manager informs the entire help desk staff that only the IT manager and the help desk lead will have access to the administrator console of the help desk software. Which of the following security techniques is the IT manager setting up?",
+        options: ["Hardening", "Employee monitoring", "Configuration enforcement", "Least privilege"],
+        correct: 3,
+        keywords: ["IT", "manager", "administrator", "console", "least", "privilege"]
+      },
+      {
+        question: "Which of the following is the most likely to be used to document risks, responsible parties, and thresholds?",
+        options: ["Risk tolerance", "Risk transfer", "Risk register", "Risk analysis"],
+        correct: 2,
+        keywords: ["document", "risks", "responsible", "parties", "risk", "register"]
+      },
+      {
+        question: "Which of the following should a security administrator adhere to when setting up a new set of firewall rules?",
+        options: ["Disaster recovery plan", "Incident response procedure", "Business continuity plan", "Change management procedure"],
+        correct: 3,
+        keywords: ["security", "administrator", "firewall", "rules", "change", "management"]
+      },
+      {
+        question: "A company is expanding its threat surface program and allowing individuals to security test the company's internet-facing application. The company will compensate researchers based on the vulnerabilities discovered. Which of the following best describes the program the company is setting up?",
+        options: ["Open-source intelligence", "Bug bounty", "Red team", "Penetration testing"],
+        correct: 1,
+        keywords: ["threat", "surface", "security", "test", "compensate", "bug", "bounty"]
+      },
+      {
+        question: "Which of the following threat actors is the most likely to use large financial resources to attack critical systems located in other countries?",
+        options: ["Insider", "Unskilled attacker", "Nation-state", "Hacktivist"],
+        correct: 2,
+        keywords: ["threat", "actors", "financial", "resources", "nation-state"]
+      },
+      {
+        question: "Which of the following enables the use of an input field to run commands that can view or manipulate data?",
+        options: ["Cross-site scripting", "Side loading", "Buffer overflow", "SQL injection"],
+        correct: 3,
+        keywords: ["input", "field", "commands", "manipulate", "data", "SQL", "injection"]
+      },
+      {
+        question: "Employees in the research and development business unit receive extensive training to ensure they understand how to best protect company data. Which of the following is the type of data these employees are most likely to use in day-to-day work activities?",
+        options: ["Encrypted", "Intellectual property", "Critical", "Data in transit"],
+        correct: 1,
+        keywords: ["research", "development", "protect", "company", "data", "intellectual", "property"]
+      },
+      {
+        question: "A company has begun labeling all laptops with asset inventory stickers and associating them with employee IDs. Which of the following security benefits do these actions provide?",
+        options: ["If a security incident occurs on the device, the correct employee can be notified", "The security team will be able to send user awareness training to the appropriate device", "Users can be mapped to their devices when configuring software MFA tokens", "Company data can be accounted for when the employee leaves the organization"],
+        correct: 0,
+        keywords: ["laptops", "asset", "inventory", "employee", "IDs", "security", "incident"]
+      },
+      {
+        question: "A technician wants to improve the situational and environmental awareness of existing users as they transition from remote to in-office work. Which of the following is the best option?",
+        options: ["Send out periodic security reminders", "Update the content of new hire documentation", "Modify the content of recurring training", "Implement a phishing campaign"],
+        correct: 2,
+        keywords: ["situational", "environmental", "awareness", "remote", "office", "recurring", "training"]
+      },
+      {
+        question: "A newly appointed board member with cybersecurity knowledge wants the board of directors to receive a quarterly report detailing the number of incidents that impacted the organization. Which of the following should the systems administrator use?",
+        options: ["Packet captures", "Vulnerability scans", "Metadata", "Dashboard"],
+        correct: 3,
+        keywords: ["board", "directors", "quarterly", "report", "incidents", "dashboard"]
+      },
+      {
+        question: "A systems administrator receives an alert from a file integrity monitoring tool indicating the hash of the cmd.exe file has changed. The systems administrator checks the OS logs and notices that no patches were applied in the last two months. Which of the following most likely occurred?",
+        options: ["The end user changed the file permissions", "A cryptographic collision was detected", "A snapshot of the file system was taken", "A rootkit was deployed"],
+        correct: 3,
+        keywords: ["file", "integrity", "monitoring", "hash", "cmd.exe", "rootkit"]
+      },
+      {
+        question: "Which of the following roles, according to the shared responsibility model, is responsible for securing the company's database in an IaaS model for a cloud environment?",
+        options: ["Client", "Third-party vendor", "Cloud provider", "DBA"],
+        correct: 0,
+        keywords: ["shared", "responsibility", "model", "database", "IaaS", "client"]
+      },
+      {
+        question: "A client asked a security company to provide a document outlining the project, the cost, and the completion time frame. Which of the following documents should the company provide to the client?",
+        options: ["MSA", "SLA", "BPA", "SOW"],
+        correct: 3,
+        keywords: ["security", "company", "project", "cost", "completion", "SOW"]
+      },
+      {
+        question: "A security team is reviewing the findings in a report that was delivered after a third party performed a penetration test. One of the findings indicated that a web application form field is vulnerable to cross-site scripting. Which of the following application security techniques should the security analyst recommend?",
+        options: ["Secure cookies", "Version control", "Input validation", "Code signing"],
+        correct: 2,
+        keywords: ["penetration", "test", "cross-site", "scripting", "input", "validation"]
+      },
+      {
+        question: "Which of the following must be considered when designing a high-availability network?",
+        options: ["Ease of recovery and Responsiveness", "Ability to patch and Physical isolation", "Attack surface and Extensible authentication", "Responsiveness and Attack surface"],
+        correct: 0,
+        keywords: ["high-availability", "network", "ease", "recovery", "responsiveness"]
+      },
+      {
+        question: "A technician needs to apply a high-priority patch to a production system. Which of the following steps should be taken first?",
+        options: ["Air gap the system", "Move the system to a different network segment", "Create a change control request", "Apply the patch to the system"],
+        correct: 2,
+        keywords: ["high-priority", "patch", "production", "system", "change", "control"]
+      },
+      {
+        question: "Which of the following describes the reason root cause analysis should be conducted as part of incident response?",
+        options: ["To gather IoCs for the investigation", "To discover which systems have been affected", "To eradicate any trace of malware on the network", "To prevent future incidents of the same nature"],
+        correct: 3,
+        keywords: ["root", "cause", "analysis", "incident", "response", "prevent", "future"]
+      },
+      {
+        question: "Which of the following is the most likely outcome if a large bank fails an internal PCI DSS compliance assessment?",
+        options: ["Fines", "Audit findings", "Sanctions", "Reputation damage"],
+        correct: 1,
+        keywords: ["bank", "PCI", "DSS", "compliance", "assessment", "audit", "findings"]
+      },
+      {
+        question: "A company is developing a business continuity strategy and needs to determine how many staff members would be required to sustain the business in the case of a disruption. Which of the following best describes this step?",
+        options: ["Capacity planning", "Redundancy", "Geographic dispersion", "Tabletop exercise"],
+        correct: 0,
+        keywords: ["business", "continuity", "staff", "members", "disruption", "capacity", "planning"]
+      },
+      {
+        question: "A company's legal department drafted sensitive documents in a SaaS application and wants to ensure the documents cannot be accessed by individuals in high-risk countries. Which of the following is the most effective way to limit this access?",
+        options: ["Data masking", "Encryption", "Geolocation policy", "Data sovereignty regulation"],
+        correct: 2,
+        keywords: ["legal", "department", "sensitive", "documents", "high-risk", "countries", "geolocation"]
+      },
+      {
+        question: "Which of the following is a hardware-specific vulnerability?",
+        options: ["Firmware version", "Buffer overflow", "SQL injection", "Cross-site scripting"],
+        correct: 0,
+        keywords: ["hardware-specific", "vulnerability", "firmware", "version"]
+      },
+      {
+        question: "While troubleshooting a firewall configuration, a technician determines that a 'deny any' policy should be added to the bottom of the ACL. The technician updates the policy, but the new policy causes several company servers to become unreachable. Which of the following actions would prevent this issue?",
+        options: ["Documenting the new policy in a change request", "Testing the policy in a non-production environment", "Disabling any intrusion prevention signatures", "Including an 'allow any' policy above the 'deny any' policy"],
+        correct: 1,
+        keywords: ["firewall", "configuration", "deny", "any", "policy", "testing", "non-production"]
+      },
+      {
+        question: "An organization is building a new backup data center with cost-benefit as the primary requirement and RTO and RPO values around two days. Which of the following types of sites is the best for this scenario?",
+        options: ["Real-time recovery", "Hot", "Cold", "Warm"],
+        correct: 3,
+        keywords: ["backup", "data", "center", "cost-benefit", "RTO", "RPO", "warm"]
+      },
+      {
+        question: "A company requires hard drives to be securely wiped before sending decommissioned systems to recycling. Which of the following best describes this policy?",
+        options: ["Enumeration", "Sanitization", "Destruction", "Inventory"],
+        correct: 1,
+        keywords: ["hard", "drives", "securely", "wiped", "decommissioned", "sanitization"]
+      },
+      {
+        question: "A systems administrator works for a local hospital and needs to ensure patient data is protected and secure. Which of the following data classifications should be used to secure patient data?",
+        options: ["Private", "Critical", "Sensitive", "Public"],
+        correct: 2,
+        keywords: ["hospital", "patient", "data", "protected", "secure", "sensitive"]
+      },
+      {
+        question: "A U.S.-based cloud-hosting provider wants to expand its data centers to new international locations. Which of the following should the hosting provider consider first?",
+        options: ["Local data protection regulations", "Risks from hackers residing in other countries", "Impacts to existing contractual obligations", "Time zone differences in log correlation"],
+        correct: 2,
+        keywords: ["cloud-hosting", "data", "centers", "international", "contractual", "obligations"]
+      },
+      {
+        question: "Which of the following would be the best way to block unknown programs from executing?",
+        options: ["Access control list", "Application allow list", "Host-based firewall", "DLP solution"],
+        correct: 1,
+        keywords: ["block", "unknown", "programs", "executing", "application", "allow", "list"]
+      },
+      {
+        question: "A company hired a consultant to perform an offensive security assessment covering penetration testing and social engineering. Which of the following teams will conduct this assessment activity?",
+        options: ["White", "Purple", "Blue", "Red"],
+        correct: 3,
+        keywords: ["offensive", "security", "assessment", "penetration", "testing", "red", "team"]
+      },
+      {
+        question: "A software development manager wants to ensure the authenticity of the code created by the company. Which of the following options is the most appropriate?",
+        options: ["Testing input validation on the user input fields", "Performing code signing on company-developed software", "Performing static code analysis on the software", "Ensuring secure cookies are used"],
+        correct: 1,
+        keywords: ["software", "development", "authenticity", "code", "code", "signing"]
+      },
+      {
+        question: "Which of the following can be used to identify potential attacker activities without affecting production servers?",
+        options: ["Honeypot", "Video surveillance", "Zero Trust", "Geofencing"],
+        correct: 0,
+        keywords: ["identify", "attacker", "activities", "production", "servers", "honeypot"]
+      },
+      {
+        question: "During an investigation, an incident response team attempts to understand the source of an incident. Which of the following incident response activities describes this process?",
+        options: ["Analysis", "Lessons learned", "Detection", "Containment"],
+        correct: 0,
+        keywords: ["investigation", "incident", "response", "source", "analysis"]
+      },
+      {
+        question: "A security practitioner completes a vulnerability assessment on a company's network and finds several vulnerabilities, which the operations team remediates. Which of the following should be done next?",
+        options: ["Conduct an audit", "Initiate a penetration test", "Rescan the network", "Submit a report"],
+        correct: 2,
+        keywords: ["vulnerability", "assessment", "remediates", "rescan", "network"]
+      },
+      {
+        question: "An administrator was notified that a user logged in remotely after hours and copied large amounts of data to a personal device. Which of the following best describes the user's activity?",
+        options: ["Penetration testing", "Phishing campaign", "External audit", "Insider threat"],
+        correct: 3,
+        keywords: ["logged", "remotely", "copied", "data", "personal", "device", "insider", "threat"]
+      },
+      {
+        question: "Which of the following allows for the attribution of messages to individuals?",
+        options: ["Adaptive identity", "Non-repudiation", "Authentication", "Access logs"],
+        correct: 1,
+        keywords: ["attribution", "messages", "individuals", "non-repudiation"]
+      },
+      {
+        question: "Which of the following is the best way to consistently determine on a daily basis whether security settings on servers have been modified?",
+        options: ["Automation", "Compliance checklist", "Attestation", "Manual audit"],
+        correct: 0,
+        keywords: ["consistently", "daily", "security", "settings", "modified", "automation"]
+      },
+      {
+        question: "Which of the following tools can assist with detecting an employee who has accidentally emailed a file containing a customer's PII?",
+        options: ["SCAP", "NetFlow", "Antivirus", "DLP"],
+        correct: 3,
+        keywords: ["detecting", "employee", "emailed", "file", "PII", "DLP"]
+      },
+      {
+        question: "An organization recently updated its security policy to include regular expressions in source code to remove special characters from variables set by forms in a web application. Which of the following best explains the security technique the organization adopted?",
+        options: ["Identify embedded keys", "Code debugging", "Input validation", "Static code analysis"],
+        correct: 2,
+        keywords: ["regular", "expressions", "remove", "special", "characters", "input", "validation"]
+      },
+      {
+        question: "A security analyst and the management team are reviewing the organizational performance of a recent phishing campaign. The user click-through rate exceeded the acceptable risk threshold, and the management team wants to reduce the impact when a user clicks on a link in a phishing message. Which of the following should the analyst do?",
+        options: ["Place posters around the office to raise awareness", "Implement email security filters to prevent phishing emails", "Update the EDR policies to block automatic execution of downloaded programs", "Create additional training for users to recognize phishing attempts"],
+        correct: 2,
+        keywords: ["phishing", "campaign", "click-through", "rate", "reduce", "impact", "EDR", "policies"]
+      },
+      {
+        question: "Which of the following has been implemented when a host-based firewall on a legacy Linux system allows connections from only specific internal IP addresses?",
+        options: ["Compensating control", "Network segmentation", "Transfer of risk", "SNMP traps"],
+        correct: 0,
+        keywords: ["host-based", "firewall", "legacy", "Linux", "specific", "IP", "compensating", "control"]
+      },
+      {
+        question: "The management team notices that new accounts that are set up manually do not always have correct access or permissions. Which of the following automation techniques should a systems administrator use to streamline account creation?",
+        options: ["Guard rail script", "Ticketing workflow", "Escalation script", "User provisioning script"],
+        correct: 3,
+        keywords: ["new", "accounts", "manually", "access", "permissions", "user", "provisioning", "script"]
+      },
+      {
+        question: "A company is planning to set up a SIEM system and assign an analyst to review the logs on a weekly basis. Which of the following types of controls is the company setting up?",
+        options: ["Corrective", "Preventive", "Detective", "Deterrent"],
+        correct: 2,
+        keywords: ["SIEM", "system", "analyst", "review", "logs", "detective"]
+      },
+      {
+        question: "A systems administrator is looking for a low-cost application-hosting solution that is cloud-based. Which of the following meets these requirements?",
+        options: ["Serverless framework", "Type 1 hypervisor", "SD-WAN", "SDN"],
+        correct: 0,
+        keywords: ["low-cost", "application-hosting", "cloud-based", "serverless", "framework"]
+      },
+      {
+        question: "A security operations center determines that the malicious activity detected on a server is normal. Which of the following activities describes the act of ignoring detected activity in the future?",
+        options: ["Tuning", "Aggregating", "Quarantining", "Archiving"],
+        correct: 0,
+        keywords: ["malicious", "activity", "normal", "ignoring", "detected", "activity", "tuning"]
+      },
+      {
+        question: "A security analyst reviews domain activity logs and notices multiple failed authentication attempts. Which of the following is the best explanation for what the security analyst has discovered?",
+        options: ["The user account has been locked out", "A keylogger is installed on the workstation", "An attacker is attempting to brute force the account", "Ransomware has been deployed in the domain"],
+        correct: 2,
+        keywords: ["domain", "activity", "logs", "failed", "authentication", "brute", "force", "account"]
+      },
+      {
+        question: "A company is concerned about weather events causing damage to the server room and downtime. Which of the following should the company consider?",
+        options: ["Clustering servers", "Geographic dispersion", "Load balancers", "Off-site backups"],
+        correct: 1,
+        keywords: ["weather", "events", "damage", "server", "room", "geographic", "dispersion"]
+      },
+      {
+        question: "Which of the following is a primary security concern for a company setting up a BYOD program?",
+        options: ["End of life", "Buffer overflow", "VM escape", "Jailbreaking"],
+        correct: 3,
+        keywords: ["BYOD", "program", "security", "concern", "jailbreaking"]
+      },
+      {
+        question: "A company decided to reduce the cost of its annual cyber insurance policy by removing the coverage for ransomware attacks. Which of the following analysis elements did the company most likely use in making this decision?",
+        options: ["MTTR", "RTO", "ARO", "MTBF"],
+        correct: 2,
+        keywords: ["cyber", "insurance", "policy", "ransomware", "attacks", "ARO"]
+      },
+      {
+        question: "Which of the following is the most likely to be included as an element of communication in a security awareness program?",
+        options: ["Reporting phishing attempts or other suspicious activities", "Detecting insider threats using anomalous behavior recognition", "Verifying information when modifying wire transfer data", "Performing social engineering as part of third-party penetration testing"],
+        correct: 0,
+        keywords: ["security", "awareness", "program", "reporting", "phishing", "attempts"]
+      },
+      {
+        question: "Which of the following is the phase in the incident response process when a security analyst reviews roles and responsibilities?",
+        options: ["Preparation", "Recovery", "Lessons learned", "Analysis"],
+        correct: 0,
+        keywords: ["incident", "response", "process", "security", "analyst", "roles", "responsibilities", "preparation"]
+      },
+      {
+        question: "After a recent vulnerability scan, a security engineer needs to harden the routers within the corporate network. Which of the following is the most appropriate to disable?",
+        options: ["Console access", "Routing protocols", "VLANs", "Web-based administration"],
+        correct: 3,
+        keywords: ["vulnerability", "scan", "harden", "routers", "web-based", "administration"]
+      },
+      {
+        question: "A security administrator needs a method to secure data in an environment that includes some form of checks to track any changes. Which of the following should the administrator set up to achieve this goal?",
+        options: ["SPF", "GPO", "NAC", "FIM"],
+        correct: 3,
+        keywords: ["secure", "data", "environment", "checks", "track", "changes", "FIM"]
+      },
+      {
+        question: "An administrator is reviewing a single server's security logs and discovers multiple failed login attempts. Which of the following best describes the action captured in this log file?",
+        options: ["Brute-force attack", "Privilege escalation", "Failed password audit", "Forgotten password by the user"],
+        correct: 0,
+        keywords: ["server", "security", "logs", "failed", "login", "attempts", "brute-force", "attack"]
+      },
+      {
+        question: "A security engineer is implementing FDE for all laptops in an organization. Which of the following are the most important for the engineer to consider as part of the planning process?",
+        options: ["Key escrow and TPM presence", "Digital signatures and Data tokenization", "Public key management and Certificate authority linking", "TPM presence and Digital signatures"],
+        correct: 0,
+        keywords: ["FDE", "laptops", "key", "escrow", "TPM", "presence"]
+      },
+      {
+        question: "A security analyst scans a company's public network and discovers a host is running a remote desktop that can be used to access the production network. Which of the following changes should the security analyst recommend?",
+        options: ["Changing the remote desktop port to a non-standard number", "Setting up a VPN and placing the jump server inside the firewall", "Using a proxy for web connections from the remote desktop server", "Connecting the remote server to the domain and increasing the password length"],
+        correct: 1,
+        keywords: ["public", "network", "remote", "desktop", "production", "network", "VPN", "jump", "server"]
+      },
+      {
+        question: "An enterprise has been experiencing attacks focused on exploiting vulnerabilities in older browser versions with well-known exploits. Which of the following security solutions should be configured to monitor and block these known signature-based attacks?",
+        options: ["ACL", "DLP", "IDS", "IPS"],
+        correct: 3,
+        keywords: ["attacks", "older", "browser", "versions", "exploits", "monitor", "block", "IPS"]
+      },
+      {
+        question: "Security controls in a data center are being reviewed to ensure data is properly protected and that human life considerations are included. Which of the following best describes how the controls should be set up?",
+        options: ["Remote access points should fail closed", "Logging controls should fail open", "Safety controls should fail open", "Logical security controls should fail closed"],
+        correct: 2,
+        keywords: ["data", "center", "security", "controls", "human", "life", "safety", "controls", "fail", "open"]
+      },
+      {
+        question: "Which of the following would be best suited for constantly changing environments?",
+        options: ["RTOS", "Containers", "Embedded systems", "SCADA"],
+        correct: 1,
+        keywords: ["constantly", "changing", "environments", "containers"]
+      },
+      {
+        question: "Which of the following incident response activities ensures evidence is properly handled?",
+        options: ["E-discovery", "Chain of custody", "Legal hold", "Preservation"],
+        correct: 1,
+        keywords: ["incident", "response", "evidence", "properly", "handled", "chain", "custody"]
+      },
+      {
+        question: "An accounting clerk sent money to an attacker's bank account after receiving fraudulent instructions to use a new account. Which of the following would most likely prevent this activity in the future?",
+        options: ["Standardizing security incident reporting", "Executing regular phishing campaigns", "Implementing insider threat detection measures", "Updating processes for sending wire transfers"],
+        correct: 3,
+        keywords: ["accounting", "clerk", "money", "attacker", "fraudulent", "instructions", "wire", "transfers"]
+      },
+      {
+        question: "A systems administrator is creating a script that would save time and prevent human error when performing account creation for a large number of end users. Which of the following would be a good use case for this task?",
+        options: ["Off-the-shelf software", "Orchestration", "Baseline", "Policy enforcement"],
+        correct: 1,
+        keywords: ["systems", "administrator", "script", "account", "creation", "orchestration"]
+      },
+      {
+        question: "A company's marketing department collects, modifies, and stores sensitive customer data. The infrastructure team is responsible for securing the data while in transit and at rest. Which of the following data roles describes the customer?",
+        options: ["Processor", "Custodian", "Subject", "Owner"],
+        correct: 2,
+        keywords: ["marketing", "department", "sensitive", "customer", "data", "subject"]
+      },
+      {
+        question: "Which of the following describes the maximum allowance of accepted risk?",
+        options: ["Risk indicator", "Risk level", "Risk score", "Risk threshold"],
+        correct: 3,
+        keywords: ["maximum", "allowance", "accepted", "risk", "threshold"]
+      },
+      {
+        question: "A security analyst receives alerts about an internal system sending a large amount of unusual DNS queries to systems on the internet over short periods of time during non-business hours. Which of the following is most likely occurring?",
+        options: ["A worm is propagating across the network", "Data is being exfiltrated", "A logic bomb is deleting data", "Ransomware is encrypting files"],
+        correct: 1,
+        keywords: ["internal", "system", "unusual", "DNS", "queries", "data", "exfiltrated"]
+      },
+      {
+        question: "A technician is opening ports on a firewall for a new system being deployed and supported by a SaaS provider. Which of the following is a risk in the new system?",
+        options: ["Default credentials", "Non-segmented network", "Supply chain vendor", "Vulnerable software"],
+        correct: 3,
+        keywords: ["firewall", "ports", "new", "system", "SaaS", "provider", "vulnerable", "software"]
+      },
+      {
+        question: "A systems administrator is working on a solution with the following requirements: Provide a secure zone, Enforce a company-wide access control policy, Reduce the scope of threats. Which of the following is the systems administrator setting up?",
+        options: ["Zero Trust", "AAA", "Non-repudiation", "CIA"],
+        correct: 0,
+        keywords: ["secure", "zone", "access", "control", "policy", "threats", "zero", "trust"]
+      },
+      {
+        question: "Which of the following involves an attempt to take advantage of database misconfigurations?",
+        options: ["Buffer overflow", "SQL injection", "VM escape", "Memory injection"],
+        correct: 1,
+        keywords: ["database", "misconfigurations", "SQL", "injection"]
+      },
+      {
+        question: "Which of the following is used to validate a certificate when it is presented to a user?",
+        options: ["OCSP", "CSR", "CA", "CRC"],
+        correct: 0,
+        keywords: ["validate", "certificate", "presented", "user", "OCSP"]
+      },
+      {
+        question: "One of a company's vendors sent an analyst a security bulletin that recommends a BIOS update. Which of the following vulnerability types is being addressed by the patch?",
+        options: ["Virtualization", "Firmware", "Application", "Operating system"],
+        correct: 1,
+        keywords: ["vendor", "security", "bulletin", "BIOS", "update", "firmware"]
+      },
+      {
+        question: "Which of the following is used to quantitatively measure the criticality of a vulnerability?",
+        options: ["CVE", "CVSS", "CIA", "CERT"],
+        correct: 1,
+        keywords: ["quantitatively", "measure", "criticality", "vulnerability", "CVSS"]
+      },
+      {
+        question: "Which of the following actions could a security engineer take to ensure workstations and servers are properly monitored for unauthorized changes and software?",
+        options: ["Configure all systems to log scheduled tasks", "Collect and monitor all traffic exiting the network", "Block traffic based on known malicious signatures", "Install endpoint management software on all systems"],
+        correct: 3,
+        keywords: ["security", "engineer", "workstations", "servers", "monitored", "unauthorized", "changes", "endpoint", "management"]
+      },
+      {
+        question: "An organization is leveraging a VPN between its headquarters and a branch location. Which of the following is the VPN protecting?",
+        options: ["Data in use", "Data in transit", "Geographic restrictions", "Data sovereignty"],
+        correct: 1,
+        keywords: ["organization", "VPN", "headquarters", "branch", "location", "data", "transit"]
+      }
+    ];
+
+    /* =========================================================================
+       STATE & DOM HELPERS
+       ========================================================================= */
+    let currentMode = null;
+    let currentQuestion = null;
+    let score = 0;
+    let totalQuestions = 0;
+    let usedQuestions = [];
+    let currentQuestionGroupId = 0;
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function updateHeaderScore() {
+      const pill = document.getElementById('liveScorePill');
+      if (currentMode === 'quiz') {
+        pill.style.display = 'inline-block';
+        pill.textContent = `SCORE: ${score} / ${totalQuestions}`;
+      } else {
+        pill.style.display = 'none';
+      }
+    }
+
+    function addMessage(text, isUser = false, extraClass = '') {
+      const messagesContainer = document.getElementById('chatMessages');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}${extraClass ? ' ' + extraClass : ''}`;
+      messageDiv.textContent = text;
+      messagesContainer.appendChild(messageDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function addHtmlMessage(html, extraClass = '') {
+      const messagesContainer = document.getElementById('chatMessages');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message bot-message${extraClass ? ' ' + extraClass : ''}`;
+      messageDiv.innerHTML = html;
+      messagesContainer.appendChild(messageDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    /* =========================================================================
+       QUIZ MODE
+       ========================================================================= */
+    function shuffleOptions(question) {
+      const correctAnswer = question.options[question.correct];
+      const shuffledOptions = [...question.options];
+
+      for (let i = shuffledOptions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
+      }
+
+      const newCorrectIndex = shuffledOptions.indexOf(correctAnswer);
+      return { shuffledOptions, newCorrectIndex };
+    }
+
+    function startQuiz() {
+      currentMode = 'quiz';
+      score = 0;
+      totalQuestions = 0;
+      usedQuestions = [];
+      document.getElementById('quitBtn').style.display = 'inline-flex';
+      document.getElementById('inputSection').style.display = 'none';
+      updateHeaderScore();
+
+      addMessage("Great! Let's start the quiz. I'll ask you questions and you can choose the correct answer.");
+      showScoreDisplay();
+      nextQuestion();
+    }
+
+    function showScoreDisplay() {
+      const scoreHtml = `<div class="score-display">Score: ${score} / ${totalQuestions}</div>`;
+      addHtmlMessage(scoreHtml);
+      updateHeaderScore();
+    }
+
+    function nextQuestion() {
+      if (usedQuestions.length === questionBank.length) {
+        addMessage(`Quiz complete! Final score: ${score}/${totalQuestions}`, false, 'status-ok');
+        addHtmlMessage(`
+          <div class="mode-selection">
+            <button class="action-btn primary" type="button" onclick="startQuiz()">Restart Quiz</button>
+            <button class="action-btn amber-outline" type="button" onclick="goHome()">Back to Home</button>
+          </div>
+        `);
+        return;
+      }
+
+      let randomIndex;
+      do {
+        randomIndex = Math.floor(Math.random() * questionBank.length);
+      } while (usedQuestions.includes(randomIndex));
+
+      usedQuestions.push(randomIndex);
+      const originalQuestion = questionBank[randomIndex];
+      const shuffled = shuffleOptions(originalQuestion);
+
+      currentQuestion = {
+        question: originalQuestion.question,
+        options: shuffled.shuffledOptions,
+        correct: shuffled.newCorrectIndex,
+        keywords: originalQuestion.keywords
+      };
+
+      totalQuestions++;
+      currentQuestionGroupId++;
+      const groupId = `qgroup-${currentQuestionGroupId}`;
+      updateHeaderScore();
+
+      let optionsHtml = `<div class="options-list" id="${groupId}">`;
+      currentQuestion.options.forEach((option, index) => {
+        optionsHtml += `<button class="option-btn" type="button" onclick="selectAnswer(${index}, '${groupId}')">${index + 1}. ${escapeHtml(option)}</button>`;
+      });
+      optionsHtml += '</div>';
+
+      addHtmlMessage(`
+        <div class="q-header">Question ${totalQuestions}</div>
+        <p class="q-text">${escapeHtml(currentQuestion.question)}</p>
+        ${optionsHtml}
+      `);
+    }
+
+    function selectAnswer(selectedIndex, groupId) {
+      const groupEl = document.getElementById(groupId);
+      if (groupEl) {
+        const buttons = groupEl.querySelectorAll('button');
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === currentQuestion.correct) {
+            btn.classList.add('opt-correct');
+          } else if (idx === selectedIndex) {
+            btn.classList.add('opt-wrong');
+          } else {
+            btn.classList.add('opt-dim');
+          }
+        });
+      }
+
+      if (selectedIndex === currentQuestion.correct) {
+        score++;
+        addMessage("Correct! Well done!", false, 'status-ok');
+        showScoreDisplay();
+        setTimeout(nextQuestion, 1400);
+      } else {
+        addMessage(`Incorrect. The correct answer was: ${currentQuestion.options[currentQuestion.correct]}`, false, 'status-warn');
+        updateHeaderScore();
+        addHtmlMessage(`
+          <p>Would you like to try another question?</p>
+          <div class="mode-selection">
+            <button class="action-btn primary" type="button" onclick="nextQuestion()">Yes, Continue</button>
+            <button class="action-btn amber-outline" type="button" onclick="goHome()">No, Go Back</button>
+          </div>
+        `);
+      }
+    }
+
+    /* =========================================================================
+       LEARN MODE & MATCHING ENGINE
+       ========================================================================= */
+    function startLearn() {
+      currentMode = 'learn';
+      document.getElementById('quitBtn').style.display = 'inline-flex';
+      document.getElementById('inputSection').style.display = 'block';
+      updateHeaderScore();
+
+      showRandomQuestions();
+      addMessage("Awesome! You can type your questions, or click on the suggestions above.");
+      addMessage("Tip: If you ask a question yourself then I will try and answer it the best I can, but if you copy the question exactly I can give the best results!");
+      document.getElementById('messageInput').focus();
+    }
+
+    function showRandomQuestions() {
+      const indices = [];
+      while (indices.length < 5) {
+        const randomIndex = Math.floor(Math.random() * questionBank.length);
+        if (!indices.includes(randomIndex)) {
+          indices.push(randomIndex);
+        }
+      }
+
+      let questionsHtml = '<div class="question-suggestions">';
+      indices.forEach((idx) => {
+        questionsHtml += `<button class="option-btn" type="button" onclick="answerQuestionByIndex(${idx})">${escapeHtml(questionBank[idx].question)}</button>`;
+      });
+      questionsHtml += '<button class="refresh-btn" type="button" onclick="refreshQuestions()">More Questions</button>';
+      questionsHtml += '</div>';
+
+      addHtmlMessage(questionsHtml);
+    }
+
+    function refreshQuestions() {
+      showRandomQuestions();
+    }
+
+    function answerQuestionByIndex(index) {
+      const foundQuestion = questionBank[index];
+      if (!foundQuestion) return;
+      addMessage(foundQuestion.question, true);
+      addMessage(foundQuestion.options[foundQuestion.correct], false, 'status-ok');
+      addMessage("Select another question to keep going!");
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const message = input.value.trim();
+
+      if (message) {
+        addMessage(message, true);
+        input.value = '';
+        processUserQuestion(message);
+      }
+    }
+
+    function processUserQuestion(userQuestion) {
+      const bestMatch = findBestMatch(userQuestion);
+
+      if (bestMatch) {
+        addMessage(bestMatch.options[bestMatch.correct], false, 'status-ok');
+        addMessage("Is this what you were looking for? Feel free to ask another question!");
+      } else {
+        addMessage("I'm not sure about that specific question. Here are some topics I can help you with:", false, 'status-warn');
+        showRandomQuestions();
+      }
+    }
+
+    function normalizeText(text) {
+      return text.toLowerCase()
+        .replace(/[^\w\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function findBestMatch(userQuestion) {
+      const normalizedUserQuestion = normalizeText(userQuestion);
+
+      for (let q of questionBank) {
+        const normalizedQuestion = normalizeText(q.question);
+        if (normalizedQuestion === normalizedUserQuestion) {
+          return q;
+        }
+      }
+
+      for (let q of questionBank) {
+        const normalizedQuestion = normalizeText(q.question);
+        const similarity = calculateSimilarity(normalizedUserQuestion, normalizedQuestion);
+        if (similarity >= 0.95) {
+          return q;
+        }
+      }
+
+      const userWords = normalizedUserQuestion.split(' ').filter(word => word.length > 2);
+      let bestMatch = null;
+      let bestScore = 0;
+
+      questionBank.forEach(q => {
+        let matchScore = 0;
+        const questionWords = normalizeText(q.question).split(' ');
+        const allKeywords = [...questionWords, ...q.keywords.map(k => k.toLowerCase())];
+
+        userWords.forEach(userWord => {
+          allKeywords.forEach(keyword => {
+            if (keyword.includes(userWord) || userWord.includes(keyword)) {
+              matchScore += userWord.length;
+            }
+          });
+        });
+
+        if (matchScore > bestScore && matchScore > 3) {
+          bestScore = matchScore;
+          bestMatch = q;
+        }
+      });
+
+      return bestMatch;
+    }
+
+    function calculateSimilarity(str1, str2) {
+      const words1 = str1.split(' ');
+      const words2 = str2.split(' ');
+
+      const longerLength = Math.max(words1.length, words2.length);
+      if (longerLength === 0) return 1.0;
+
+      let matches = 0;
+      const used = new Array(words2.length).fill(false);
+
+      for (let word1 of words1) {
+        for (let i = 0; i < words2.length; i++) {
+          if (!used[i] && words2[i] === word1) {
+            matches++;
+            used[i] = true;
+            break;
+          }
+        }
+      }
+
+      return matches / longerLength;
+    }
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    /* =========================================================================
+       QUIT MODAL & RESET
+       ========================================================================= */
+    function showQuitConfirmation() {
+      document.getElementById('confirmationModal').style.display = 'flex';
+    }
+
+    function hideQuitConfirmation() {
+      document.getElementById('confirmationModal').style.display = 'none';
+    }
+
+    function confirmQuit() {
+      goHome();
+      hideQuitConfirmation();
+    }
+
+    function goHome() {
+      currentMode = null;
+      currentQuestion = null;
+      score = 0;
+      totalQuestions = 0;
+      usedQuestions = [];
+
+      document.getElementById('quitBtn').style.display = 'none';
+      document.getElementById('inputSection').style.display = 'none';
+      updateHeaderScore();
+      document.getElementById('chatMessages').innerHTML = '';
+
+      addHtmlMessage(`
+        <p>Hi! I'm your exam learning assistant! Select an option to continue!</p>
+        <div class="mode-selection">
+          <button class="mode-btn primary" type="button" onclick="startQuiz()">[QUIZ] Quiz Mode</button>
+          <button class="mode-btn outline" type="button" onclick="startLearn()">[LEARN] Learn Mode</button>
+        </div>
+      `);
+    }
+  </script>
+</body>
+</html>
