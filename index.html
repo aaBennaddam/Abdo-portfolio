@@ -1,537 +1,1999 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23090d0b'/><circle cx='16' cy='16' r='6' fill='%2310b981'/></svg>">
 <title>Abdelaziz Amine Bennaddam — Portfolio</title>
 <meta name="description" content="Portfolio of Abdelaziz Amine Bennaddam, a Computer Science and Information Security student at John Jay College. I want to become a networking engineer and I am looking for a CS internship in networks and security.">
 <style>
-  :root{
-    --bg:#ffffff;
-    --ink:#1b2733;
-    --muted:#5a6673;
-    --line:#dde3e8;
-    --navy:#0d2b45;
-    --navy-2:#123a5c;
-    --accent:#0b7285;
-    --accent-bright:#2ec4d6;
-    --accent-soft:#e8f4f6;
-    --panel:#f6f8fa;
-    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-    --sans:"Avenir Next","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  /* ==========================================================================
+     1. DESIGN TOKENS & THEME SYSTEM (Obsidian + Signal Emerald + Warm Amber)
+     ========================================================================== */
+  :root,
+  html[data-theme="dark"] {
+    --bg: #090d0b;
+    --bg-elev: #101714;
+    --bg-card: #101714;
+    --bg-panel: #151f1b;
+    --bg-glass: rgba(9, 13, 11, 0.86);
+    --ink: #eef5f1;
+    --ink-strong: #ffffff;
+    --muted: #8fa69a;
+    --line: #1f2f27;
+    --line-strong: #2a3f34;
+    --navy: #0c1410;
+    --navy-2: #12211a;
+    --accent: #10b981;
+    --accent-bright: #34d399;
+    --accent-dim: #059669;
+    --accent-soft: rgba(16, 185, 129, 0.12);
+    --accent-glow: rgba(16, 185, 129, 0.35);
+    --emerald: #34d399;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --amber: #f59e0b;
+    --amber-bright: #fbbf24;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --rose: #f59e0b;
+    --rose-soft: rgba(245, 158, 11, 0.14);
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+    --btn-ink: #04130c;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: "Avenir Next", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#10161d;
-      --ink:#e8edf2;
-      --muted:#a7b2be;
-      --line:#2a343f;
-      --accent:#5fd3e3;
-      --accent-soft:#16303a;
-      --panel:#161e27;
+
+  html[data-theme="light"] {
+    --bg: #f6faf8;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-panel: #edf4f0;
+    --bg-glass: rgba(246, 250, 248, 0.9);
+    --ink: #101a15;
+    --ink-strong: #08120d;
+    --muted: #4c6157;
+    --line: #d3e0d9;
+    --line-strong: #b6cabf;
+    --navy: #0e1c15;
+    --navy-2: #152b20;
+    --accent: #059669;
+    --accent-bright: #10b981;
+    --accent-dim: #047857;
+    --accent-soft: #e6f6ef;
+    --accent-glow: rgba(5, 150, 105, 0.22);
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.12);
+    --amber: #d97706;
+    --amber-bright: #f59e0b;
+    --amber-soft: rgba(217, 119, 6, 0.12);
+    --rose: #d97706;
+    --rose-soft: rgba(217, 119, 6, 0.12);
+    --shadow-card: 0 10px 28px rgba(16, 26, 21, 0.08);
+    --btn-ink: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
-  }
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:17px;
-    line-height:1.65;
-    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
-  }
-  a{color:var(--accent)}
-  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
 
-  /* ---------- Header: the network ---------- */
-  header{
-    position:relative;
-    overflow:hidden;
-    background:linear-gradient(160deg,var(--navy-2),var(--navy) 62%);
-    color:#f2f7fb;
-  }
-  .net-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
-  .net-bg line{stroke:rgba(140,200,225,.28);stroke-width:1}
-  .net-bg circle{fill:rgba(160,215,235,.75)}
-  .net-bg .pulse{fill:var(--accent-bright);animation:nodePulse 3.2s ease-in-out infinite}
-  @keyframes nodePulse{0%,100%{opacity:.35}50%{opacity:1}}
-  header .wrap{position:relative;padding-top:52px;padding-bottom:34px}
-  .status{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:var(--mono);font-size:.82rem;letter-spacing:.02em;
-    border:1px solid rgba(160,215,235,.45);border-radius:999px;
-    padding:5px 13px;margin:0 0 20px;color:#cfe9f4;
-    background:rgba(255,255,255,.06);
-  }
-  .status .dot-live{
-    width:8px;height:8px;border-radius:50%;background:var(--accent-bright);
-    animation:nodePulse 2.2s ease-in-out infinite;flex:none;
-  }
-  .name{
-    font-size:clamp(2.15rem,6.5vw,3.15rem);
-    line-height:1.08;font-weight:800;letter-spacing:-.02em;
-    margin:0 0 12px;
-  }
-  .name .cursor{
-    display:inline-block;width:.52em;height:.92em;margin-left:.12em;
-    background:var(--accent-bright);vertical-align:-.08em;
-    animation:blink 1.15s steps(1) infinite;
-  }
-  @keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
-  .role{font-size:1.13rem;margin:0 0 4px;color:#e6f0f7;max-width:38em}
-  .role strong{color:#fff}
-  .role .hl{color:var(--accent-bright);font-weight:700}
-  .meta{color:#a9c4d6;margin:16px 0 0;font-size:.97rem}
-  .meta a{color:#d7ecf6;text-decoration:none;border-bottom:1px dotted rgba(215,236,246,.55)}
-  .meta a:hover{color:#fff;border-bottom-style:solid}
-  .meta .sep{margin:0 .5em;color:rgba(169,196,214,.5)}
-  nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}
-  nav a{
-    display:inline-flex;align-items:center;min-height:38px;
-    padding:6px 14px;border-radius:999px;text-decoration:none;
-    color:#e6f0f7;font-size:.93rem;font-weight:600;
-    border:1px solid rgba(160,215,235,.4);background:rgba(255,255,255,.05);
-    transition:background .15s ease,border-color .15s ease;
-  }
-  nav a:hover{background:rgba(46,196,214,.18);border-color:var(--accent-bright);color:#fff}
-
-  /* Packet journey */
-  .packet{
-    margin-top:34px;padding:18px 18px 14px;
-    border:1px solid rgba(160,215,235,.32);border-radius:14px;
-    background:rgba(6,24,40,.42);
-  }
-  .packet-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:16px}
-  .packet-top p{margin:0;font-size:.97rem;color:#d7ecf6;flex:1 1 220px}
-  .packet-top p b{color:#fff}
-  .send-btn{
-    font-family:var(--mono);font-size:.9rem;font-weight:700;
-    background:var(--accent-bright);color:#06222b;border:0;border-radius:8px;
-    min-height:42px;padding:9px 18px;cursor:pointer;flex:none;
-  }
-  .send-btn:hover{filter:brightness(1.08)}
-  .send-btn:disabled{opacity:.55;cursor:default;filter:none}
-  .route{position:relative;margin:6px 24px 4px}
-  .route-track{
-    position:absolute;left:0;right:0;top:9px;height:2px;
-    background:rgba(160,215,235,.3);border-radius:2px;
-  }
-  .route-fill{
-    position:absolute;left:0;top:9px;height:2px;width:0;
-    background:var(--accent-bright);border-radius:2px;
-    transition:width .55s ease;
-  }
-  .route-nodes{
-    position:relative;display:flex;justify-content:space-between;
-    list-style:none;margin:0;padding:0;
-  }
-  .route-nodes li{
-    display:flex;flex-direction:column;align-items:center;gap:7px;
-    width:64px;margin:0 -8px;text-align:center;
-    font-family:var(--mono);font-size:.74rem;color:#a9c4d6;
-  }
-  .route-nodes .node{
-    width:20px;height:20px;border-radius:50%;flex:none;
-    border:2px solid rgba(160,215,235,.65);background:var(--navy);
-    transition:background .25s ease,border-color .25s ease,transform .25s ease;
-  }
-  .route-nodes li.lit{color:#fff}
-  .route-nodes li.lit .node{
-    background:var(--accent-bright);border-color:var(--accent-bright);
-    transform:scale(1.18);
-  }
-  .packet-log{
-    font-family:var(--mono);font-size:.86rem;color:#9fd8e6;
-    margin:12px 2px 2px;min-height:1.5em;
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16.5px;
+    line-height: 1.65;
+    padding-bottom: 64px;
+    overflow-x: hidden;
   }
 
-  /* ---------- Sections ---------- */
-  section{padding:36px 0 8px}
-  h2{
-    display:flex;align-items:center;gap:12px;
-    font-size:1.42rem;margin:0 0 16px;font-weight:800;letter-spacing:-.01em;
-  }
-  h2::before{
-    content:"";width:11px;height:11px;border-radius:50%;flex:none;
-    background:var(--bg);border:3px solid var(--accent);
-  }
-  h2::after{content:"";flex:1;height:1px;background:var(--line)}
-  p{margin:0 0 14px}
-  .lede{font-size:1.07rem}
-  ul{margin:8px 0 16px;padding-left:22px}
-  li{margin:5px 0}
-
-  /* Projects */
-  .project{padding:6px 0 10px}
-  .project + .project{border-top:1px solid var(--line);margin-top:14px;padding-top:24px}
-  .project h3{margin:0 0 4px;font-size:1.16rem;line-height:1.35}
-  .project .kind{
-    font-family:var(--mono);color:var(--accent);
-    font-size:.85rem;margin:0 0 10px;
-  }
-  .site-map{
-    font-family:var(--mono);font-size:.9rem;line-height:1.7;
-    background:var(--accent-soft);border-radius:12px;
-    padding:14px 16px;margin:14px 0 16px;
-  }
-  .site-map b{color:var(--navy);font-weight:700}
-  @media (prefers-color-scheme: dark){ .site-map b{color:#bfe9f2} }
-  .unit-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:4px 0 2px}
-  .unit-toggle button{
-    font-family:var(--mono);font-size:.88rem;font-weight:700;
-    background:var(--panel);color:var(--muted);border:0;cursor:pointer;
-    min-height:36px;padding:6px 16px;
-  }
-  .unit-toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
-  @media (prefers-color-scheme: dark){
-    .unit-toggle button[aria-pressed="true"]{background:var(--accent-bright);color:#06222b}
-  }
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
-  .stat{background:var(--accent-soft);border-radius:12px;padding:14px 10px;text-align:center}
-  .stat b{
-    display:block;font-family:var(--mono);
-    font-size:1.42rem;line-height:1.15;color:var(--navy);
-  }
-  @media (prefers-color-scheme: dark){ .stat b{color:#bfe9f2} }
-  .stat span{font-size:.82rem;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
-
-  /* Logic gate demo */
-  .gate-demo{
-    background:var(--panel);border:1px solid var(--line);border-radius:14px;
-    padding:20px;margin:16px 0 8px;
-  }
-  .gate-demo .try{font-weight:700;margin:0 0 4px}
-  .gate-demo .hint{color:var(--muted);font-size:.95rem;margin:0 0 16px}
-  .gate-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
-  .switches{display:flex;gap:18px}
-  .switch-unit{display:flex;flex-direction:column;align-items:center;gap:7px}
-  .switch-unit .lbl{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
-  .switch-btn{
-    width:58px;height:32px;border-radius:999px;cursor:pointer;position:relative;
-    border:2px solid var(--line);background:var(--bg);padding:0;
-    transition:background .2s ease,border-color .2s ease;
-  }
-  .switch-btn::after{
-    content:"";position:absolute;top:3px;left:4px;width:22px;height:22px;
-    border-radius:50%;background:var(--muted);
-    transition:left .2s ease,background .2s ease;
-  }
-  .switch-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
-  .switch-btn[aria-pressed="true"]::after{left:28px;background:var(--accent)}
-  .gate-pick{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-  .gate-pick button{
-    font-family:var(--mono);font-size:.88rem;font-weight:700;cursor:pointer;
-    background:var(--bg);color:var(--muted);border:0;min-height:38px;padding:7px 18px;
-  }
-  .gate-pick button[aria-pressed="true"]{background:var(--navy);color:#fff}
-  @media (prefers-color-scheme: dark){
-    .gate-pick button[aria-pressed="true"]{background:var(--accent-bright);color:#06222b}
-  }
-  .gate-out{display:flex;align-items:center;gap:12px;margin-left:auto}
-  .led{
-    width:34px;height:34px;border-radius:50%;flex:none;
-    border:2px solid var(--line);background:var(--bg);
-    transition:background .25s ease,border-color .25s ease,box-shadow .25s ease;
-  }
-  .led.on{
-    background:var(--accent-bright);border-color:var(--accent);
-    box-shadow:0 0 0 6px var(--accent-soft);
-  }
-  .gate-formula{font-family:var(--mono);font-size:.95rem;margin:0}
-  .gate-formula b{color:var(--accent)}
-
-  /* Chatbot demo */
-  .chat-demo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0 8px}
-  .chat-demo .try{font-weight:700;margin:0 0 12px}
-  .chat-bubble{background:var(--accent-soft);border-radius:14px 14px 14px 4px;padding:12px 16px;margin:0 0 14px;max-width:34em}
-  .chat-opts{display:flex;flex-wrap:wrap;gap:8px}
-  .chat-opts button{
-    font-family:var(--sans);font-size:.95rem;font-weight:600;cursor:pointer;
-    background:var(--bg);color:var(--ink);border:1px solid var(--line);
-    border-radius:999px;min-height:40px;padding:8px 16px;
-  }
-  .chat-opts button:hover{border-color:var(--accent)}
-  .chat-opts button.right{background:var(--navy);border-color:var(--navy);color:#fff}
-  .chat-opts button.wrong{opacity:.55}
-  @media (prefers-color-scheme: dark){
-    .chat-opts button.right{background:var(--accent-bright);border-color:var(--accent-bright);color:#06222b}
-  }
-  .chat-result{font-family:var(--mono);font-size:.9rem;color:var(--accent);margin:12px 0 0;min-height:1.5em}
-  .project-link{
-    display:inline-flex;align-items:center;gap:8px;min-height:44px;
-    margin-top:14px;padding:9px 18px;border-radius:9px;
-    background:var(--navy);color:#fff;text-decoration:none;font-weight:700;
-  }
-  .project-link:hover{background:var(--navy-2)}
-  @media (prefers-color-scheme: dark){
-    .project-link{background:var(--accent-bright);color:#06222b}
-    .project-link:hover{background:var(--accent-bright);filter:brightness(1.08)}
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { opacity: 0.9; }
+  button { font-family: inherit; }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
-  /* Experience / education: node timeline */
-  .timeline{position:relative;margin-left:5px;padding-left:26px}
-  .timeline::before{
-    content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;
-    background:var(--line);border-radius:2px;
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 22px;
   }
-  .entry{position:relative;padding:10px 0 14px}
-  .entry::before{
-    content:"";position:absolute;left:-32px;top:20px;
-    width:10px;height:10px;border-radius:50%;
-    background:var(--bg);border:3px solid var(--accent);
-  }
-  .entry h3{margin:0 0 3px;font-size:1.08rem}
-  .entry .where{color:var(--muted);margin:0 0 8px;font-size:.96rem}
-  .entry p:last-child{margin-bottom:0}
 
-  /* Skills */
-  .skills{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
-  .skills h3{font-size:1rem;margin:4px 0 10px;color:var(--accent)}
-  .chips{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-  .chips li{
-    margin:0;padding:6px 13px;border-radius:999px;font-size:.93rem;
-    border:1px solid var(--line);background:var(--panel);
+  /* ==========================================================================
+     2. STICKY TOP COMMAND BAR
+     ========================================================================== */
+  .cmd-bar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
   }
-  .chips li.mono{font-family:var(--mono);font-size:.86rem}
+  .cmd-bar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: var(--ink-strong);
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    flex: none;
+  }
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 10px var(--emerald);
+    animation: pulseLive 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseLive {
+    0%, 100% { opacity: 0.45; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+  .ip-badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 2px 7px;
+  }
+  .cmd-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 0;
+  }
+  .cmd-nav::-webkit-scrollbar { display: none; }
+  .cmd-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  }
+  .cmd-nav a .port {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--accent);
+    opacity: 0.85;
+  }
+  .cmd-nav a:hover,
+  .cmd-nav a.active {
+    color: var(--ink-strong);
+    background: var(--accent-soft);
+    border-color: var(--line-strong);
+  }
+  .cmd-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+  .cli-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .cli-btn:hover {
+    background: var(--accent);
+    color: var(--btn-ink);
+    transform: translateY(-1px);
+  }
+  .theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-panel);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .theme-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 
-  /* Goal / contact */
-  .goal{
-    background:var(--navy);color:#e6f0f7;border-radius:16px;
-    padding:26px 26px 12px;margin-top:6px;position:relative;overflow:hidden;
+  /* ==========================================================================
+     3. HERO SECTION (LIVE ANIMATED NETWORK CANVAS + INTERACTIVE PACKET LAB)
+     ========================================================================== */
+  header.hero {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at 80% 15%, #122a20 0%, #0b1410 48%, #060a08 100%);
+    color: #eef5f1;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.24);
   }
-  .goal h2{color:#fff}
-  .goal h2::before{background:transparent;border-color:var(--accent-bright)}
-  .goal h2::after{background:rgba(160,215,235,.35)}
-  .goal .route-line{
-    font-family:var(--mono);font-size:.88rem;color:var(--accent-bright);
-    margin:0 0 12px;
+  #netCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    opacity: 0.85;
   }
-  .contact{padding:32px 0 56px}
-  .email-btn{
-    display:inline-flex;align-items:center;min-height:48px;
-    background:var(--navy);color:#fff;text-decoration:none;
-    padding:11px 22px;border-radius:9px;font-weight:700;margin-top:6px;
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 48px 0 38px;
   }
-  .email-btn:hover{background:var(--navy-2)}
-  @media (prefers-color-scheme: dark){
-    .email-btn{background:var(--accent-bright);color:#06222b}
-    .email-btn:hover{background:var(--accent-bright);filter:brightness(1.08)}
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(16, 185, 129, 0.42);
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin: 0 0 18px;
+    color: #d1fae5;
+    background: rgba(9, 18, 14, 0.72);
+    backdrop-filter: blur(6px);
   }
-  footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:.92rem}
-  footer p{margin:0}
-  footer .mono{font-family:var(--mono);font-size:.84rem}
+  .status-pill .dot-live {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 10px #34d399;
+    animation: pulseLive 2s ease-in-out infinite;
+    flex: none;
+  }
+  .hero-name {
+    font-size: clamp(2.15rem, 6vw, 3.35rem);
+    line-height: 1.08;
+    font-weight: 850;
+    letter-spacing: -0.025em;
+    margin: 0 0 14px;
+    color: #ffffff;
+  }
+  .hero-name .cursor {
+    display: inline-block;
+    width: 0.48em;
+    height: 0.9em;
+    margin-left: 0.1em;
+    background: #34d399;
+    vertical-align: -0.08em;
+    border-radius: 2px;
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink {
+    0%, 55% { opacity: 1; }
+    56%, 100% { opacity: 0; }
+  }
+  .hero-role {
+    font-size: 1.12rem;
+    margin: 0 0 6px;
+    color: #dcebe3;
+    max-width: 44em;
+  }
+  .hero-role strong { color: #ffffff; }
+  .hero-role .hl {
+    color: #34d399;
+    font-weight: 750;
+  }
+  .hero-meta {
+    color: #93afa1;
+    margin: 16px 0 0;
+    font-size: 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  .hero-meta a {
+    color: #d1fae5;
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(209, 250, 229, 0.5);
+  }
+  .hero-meta a:hover {
+    color: #34d399;
+    border-bottom-color: #34d399;
+  }
+  .hero-meta .sep { color: rgba(147, 175, 161, 0.45); }
 
-  @media (max-width:560px){
-    header .wrap{padding-top:38px}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .skills{grid-template-columns:1fr}
-    body{font-size:16.5px}
-    .gate-out{margin-left:0}
-    .route{margin-left:20px;margin-right:20px}
-    .route-nodes li{width:56px;font-size:.68rem}
+  /* Interactive Packet Tracer Box */
+  .packet-lab {
+    margin-top: 30px;
+    padding: 20px 20px 16px;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 16px;
+    background: rgba(9, 15, 12, 0.8);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
   }
-  @media print{
-    nav,.email-btn,.packet,.unit-toggle,.gate-demo .gate-row{display:none}
-    body{font-size:12pt}
-    header{background:#fff;color:#000}
-    .role,.meta{color:#333}
-    .role strong{color:#000}
-    .goal{background:#fff;color:#000;border:1px solid #999}
-    .goal h2{color:#000}
-    section{padding-top:20px}
-    a{color:inherit;text-decoration:none}
+  .packet-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    margin-bottom: 18px;
+  }
+  .packet-top p {
+    margin: 0;
+    font-size: 0.97rem;
+    color: #dcebe3;
+    flex: 1 1 260px;
+  }
+  .packet-top p b { color: #ffffff; }
+  .packet-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .drop-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: #cbd5d0;
+    cursor: pointer;
+    user-select: none;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(143, 166, 154, 0.28);
+    padding: 7px 11px;
+    border-radius: 9px;
+  }
+  .drop-toggle input {
+    accent-color: #f59e0b;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+  .send-btn {
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    font-weight: 800;
+    background: #10b981;
+    color: #04130c;
+    border: 0;
+    border-radius: 9px;
+    min-height: 40px;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .send-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .send-btn:disabled { opacity: 0.55; cursor: default; transform: none; }
+
+  .route-stage {
+    position: relative;
+    margin: 12px 28px 10px;
+    padding-top: 6px;
+  }
+  .route-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 26px;
+    height: 3px;
+    background: rgba(143, 166, 154, 0.28);
+    border-radius: 3px;
+  }
+  .route-fill {
+    position: absolute;
+    left: 0;
+    top: 26px;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #10b981, #34d399);
+    border-radius: 3px;
+    transition: width 0.52s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .route-fill.warn {
+    background: linear-gradient(90deg, #10b981, #f59e0b);
+  }
+  .packet-dot {
+    position: absolute;
+    top: 20px;
+    left: 0%;
+    width: 15px;
+    height: 15px;
+    margin-left: -7.5px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 14px #10b981, 0 0 24px rgba(16, 185, 129, 0.8);
+    opacity: 0;
+    transition: left 0.52s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.2s ease, background 0.2s ease;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .packet-dot.active { opacity: 1; }
+  .packet-dot.dropped {
+    background: #fbbf24;
+    box-shadow: 0 0 16px #f59e0b;
+  }
+  .route-nodes {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .route-nodes li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 78px;
+    margin: 0 -16px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: #93afa1;
+  }
+  .route-nodes .node-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(143, 166, 154, 0.45);
+    background: #0d1612;
+    color: #93afa1;
+    transition: all 0.25s ease;
+  }
+  .route-nodes li.lit { color: #ffffff; }
+  .route-nodes li.lit .node-icon {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+    transform: translateY(-2px);
+  }
+  .route-nodes li.drop-hit .node-icon {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
+  }
+
+  /* Live Packet Inspector Strip */
+  .inspector-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(4, 9, 7, 0.78);
+    border: 1px solid rgba(143, 166, 154, 0.2);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+  }
+  .insp-cell span {
+    display: block;
+    color: #799486;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .insp-cell b {
+    color: #e6f5ee;
+    font-weight: 700;
+    word-break: break-word;
+  }
+  .packet-log {
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    color: #6ee7b7;
+    margin: 12px 2px 0;
+    min-height: 1.5em;
+  }
+  .packet-log.warn { color: #fbbf24; }
+  .packet-log.ok { color: #34d399; }
+
+  /* Quick-Route Topology Strip */
+  .quick-route {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .quick-route-label {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: #88a495;
+    margin-right: 4px;
+  }
+  .route-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #e2f2ea;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(143, 166, 154, 0.3);
+    transition: all 0.16s ease;
+  }
+  .route-pill .p-tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: #34d399;
+  }
+  .route-pill:hover {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: #10b981;
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  /* ==========================================================================
+     4. MAIN SECTIONS & CARDS
+     ========================================================================== */
+  main { padding-bottom: 24px; }
+  section {
+    padding: 46px 0 10px;
+    scroll-margin-top: 68px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 20px;
+  }
+  .sec-head h2 {
+    font-size: 1.48rem;
+    font-weight: 850;
+    letter-spacing: -0.015em;
+    margin: 0;
+    color: var(--ink-strong);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-head h2::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--accent);
+    flex: none;
+  }
+  .sec-port {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--line-strong);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .sec-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+  }
+  p { margin: 0 0 14px; }
+  p:last-child { margin-bottom: 0; }
+  .lede { font-size: 1.07rem; color: var(--ink-strong); }
+  ul { margin: 10px 0 16px; padding-left: 22px; }
+  li { margin: 6px 0; }
+
+  /* ==========================================================================
+     5. PROJECTS — 5 INTERACTIVE ENGINEERING LAB MODULES
+     ========================================================================== */
+  .labs-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .lab-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.2s ease;
+  }
+  .lab-card:hover { border-color: var(--line-strong); }
+  .lab-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 14px;
+    margin-bottom: 10px;
+  }
+  .lab-badge {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--line-strong);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .lab-card h3 {
+    margin: 0;
+    font-size: 1.24rem;
+    font-weight: 800;
+    color: var(--ink-strong);
+  }
+  .lab-kind {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 0.84rem;
+    margin: 2px 0 14px;
+  }
+
+  /* Lab Sandbox Container */
+  .sandbox {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+
+  /* LAB 01: Security+ Quiz Preview */
+  .chat-demo-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .chat-demo-top .try { font-weight: 700; margin: 0; color: var(--ink-strong); }
+  .chat-bubble {
+    background: var(--accent-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px 14px 14px 4px;
+    padding: 13px 16px;
+    margin: 0 0 14px;
+    color: var(--ink-strong);
+  }
+  .chat-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chat-opts button {
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--bg-card);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    min-height: 40px;
+    padding: 8px 16px;
+    transition: all 0.15s ease;
+  }
+  .chat-opts button:hover { border-color: var(--accent); color: var(--accent); }
+  .chat-opts button.right {
+    background: var(--emerald);
+    border-color: var(--emerald);
+    color: #032116;
+  }
+  .chat-opts button.wrong {
+    background: var(--rose-soft);
+    border-color: var(--rose);
+    color: var(--rose);
+  }
+  .chat-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .chat-result {
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    color: var(--accent);
+    margin: 0;
+  }
+  .mini-btn {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-card);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .lab-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 18px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--btn-ink);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.94rem;
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .project-link:hover { filter: brightness(1.08); transform: translateY(-1px); opacity: 1; }
+  .meta-pill {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    padding: 6px 11px;
+    border-radius: 999px;
+  }
+
+  /* LAB 02: MIPS Sensor & Register Lab */
+  .mips-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .unit-toggle {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .unit-toggle button {
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    font-weight: 700;
+    background: var(--bg-card);
+    color: var(--muted);
+    border: 0;
+    cursor: pointer;
+    min-height: 36px;
+    padding: 6px 16px;
+  }
+  .unit-toggle button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--btn-ink);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-tile {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px 10px;
+    text-align: center;
+  }
+  .stat-tile b {
+    display: block;
+    font-family: var(--mono);
+    font-size: 1.35rem;
+    line-height: 1.15;
+    color: var(--accent);
+  }
+  .stat-tile b.anom-val {
+    color: var(--amber);
+  }
+  .stat-tile span {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: block;
+    margin-top: 4px;
+  }
+  .mips-chart-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 12px 10px;
+  }
+  .mips-bars {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: end;
+    gap: 6px;
+    height: 128px;
+    padding-top: 10px;
+  }
+  .mips-bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 5px;
+    cursor: pointer;
+  }
+  .mips-bar {
+    width: 100%;
+    border-radius: 6px 6px 2px 2px;
+    background: var(--accent);
+    opacity: 0.78;
+    transition: transform 0.16s ease, opacity 0.16s ease, box-shadow 0.16s ease;
+    min-height: 14px;
+  }
+  .mips-bar.anom { background: var(--amber); }
+  .mips-bar-col:hover .mips-bar,
+  .mips-bar-col.active .mips-bar {
+    opacity: 1;
+    transform: scaleY(1.04);
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+  .mips-bar-lbl {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+  .mips-readout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .mips-readout b { color: var(--ink-strong); }
+  .mips-regs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+  }
+  .reg-chip {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 4px 9px;
+    color: var(--muted);
+  }
+  .reg-chip b { color: var(--emerald); }
+
+  /* LAB 03: Retail Store Database ER Explorer */
+  .site-map {
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    background: var(--accent-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin: 14px 0;
+  }
+  .site-map b { color: var(--ink-strong); font-weight: 800; }
+  .er-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .er-table {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    color: var(--ink);
+  }
+  .er-table:hover { border-color: var(--accent); }
+  .er-table.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+  }
+  .er-table.related {
+    border-color: var(--emerald);
+    background: var(--emerald-soft);
+  }
+  .er-name {
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 0.86rem;
+    color: var(--ink-strong);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .er-cols {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+  .er-cols li {
+    margin: 3px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .key-tag {
+    font-size: 0.64rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .key-pk { background: var(--accent-soft); color: var(--accent); }
+  .key-fk { background: var(--emerald-soft); color: var(--emerald); }
+  .er-status {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 9px 12px;
+  }
+
+  /* LAB 04: Digital Logic Circuit Lab */
+  .gate-demo .try { font-weight: 700; margin: 0 0 4px; color: var(--ink-strong); }
+  .gate-demo .hint { color: var(--muted); font-size: 0.93rem; margin: 0 0 16px; }
+  .gate-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .gate-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    margin-bottom: 14px;
+  }
+  .switches { display: flex; gap: 16px; }
+  .switch-unit { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .switch-unit .lbl { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); }
+  .switch-btn {
+    width: 56px;
+    height: 30px;
+    border-radius: 999px;
+    cursor: pointer;
+    position: relative;
+    border: 2px solid var(--line-strong);
+    background: var(--bg-card);
+    padding: 0;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .switch-btn::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: left 0.2s ease, background 0.2s ease;
+  }
+  .switch-btn[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .switch-btn[aria-pressed="true"]::after {
+    left: 28px;
+    background: var(--accent);
+  }
+  .gate-pick {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .gate-pick button {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--bg-card);
+    color: var(--muted);
+    border: 0;
+    min-height: 36px;
+    padding: 6px 16px;
+  }
+  .gate-pick button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--btn-ink);
+  }
+  .circuit-svg-box {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .circuit-svg { width: 100%; height: auto; display: block; }
+  .wire {
+    stroke: var(--line-strong);
+    stroke-width: 3.5;
+    fill: none;
+    transition: stroke 0.2s ease;
+  }
+  .wire.on { stroke: var(--accent); }
+  .gate-out-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .led {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    flex: none;
+    border: 2px solid var(--line-strong);
+    background: var(--bg-card);
+    transition: all 0.22s ease;
+  }
+  .led.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 18px var(--accent-glow);
+  }
+  .gate-formula { font-family: var(--mono); font-size: 0.94rem; margin: 0; }
+  .gate-formula b { color: var(--accent); }
+  .truth-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .truth-table th,
+  .truth-table td {
+    padding: 8px 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .truth-table th { color: var(--muted); background: var(--bg-panel); font-weight: 700; }
+  .truth-table tr:last-child td { border-bottom: 0; }
+  .truth-table tr.active-row {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  /* LAB 05: Mini Browser Page-Flow Explorer */
+  .mini-browser {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .browser-chrome {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--line);
+  }
+  .browser-dots { display: flex; gap: 6px; }
+  .browser-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+  .browser-url {
+    flex: 1;
+    min-width: 160px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 5px 10px;
+  }
+  .browser-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 14px 0;
+  }
+  .browser-tabs button {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg-panel);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .browser-tabs button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--btn-ink);
+  }
+  .browser-view {
+    padding: 14px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .browser-view strong { color: var(--ink-strong); }
+
+  /* ==========================================================================
+     6. TIMELINE (EXPERIENCE & EDUCATION)
+     ========================================================================== */
+  .timeline {
+    position: relative;
+    margin-left: 8px;
+    padding-left: 28px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--line-strong);
+  }
+  .entry {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .entry:last-child { margin-bottom: 0; }
+  .entry::before {
+    content: "";
+    position: absolute;
+    left: -35px;
+    top: 24px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--accent);
+  }
+  .entry h3 {
+    margin: 0 0 4px;
+    font-size: 1.12rem;
+    color: var(--ink-strong);
+  }
+  .entry .where {
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    margin: 0 0 10px;
+  }
+  .metric-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0 12px;
+  }
+  .metric-badge {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--emerald);
+    background: var(--emerald-soft);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* ==========================================================================
+     7. SKILLS
+     ========================================================================== */
+  .skill-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .skill-filters button {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-card);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .skill-filters button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--btn-ink);
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 24px;
+  }
+  .skills-grid h3 {
+    font-size: 1rem;
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-family: var(--mono);
+  }
+  .chips {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chips li {
+    margin: 0;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.91rem;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-panel);
+    color: var(--ink);
+    transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+  .chips li.mono { font-family: var(--mono); font-size: 0.84rem; }
+  .chips li.dim { opacity: 0.28; }
+  .chips li.hi {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--ink-strong);
+  }
+
+  /* ==========================================================================
+     8. MY GOAL & CONTACT & FOOTER
+     ========================================================================== */
+  .goal-card {
+    background: linear-gradient(145deg, #10241b 0%, #09120e 100%);
+    color: #e6f2ec;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+  .goal-card .sec-head h2 { color: #ffffff; }
+  .goal-card .sec-head h2::before { background: transparent; border-color: #34d399; }
+  .goal-card .sec-line { background: rgba(143, 166, 154, 0.3); }
+  .career-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 10px 0 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(5, 12, 9, 0.62);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+  }
+  .career-node {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: #d1fae5;
+    font-weight: 700;
+  }
+  .career-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 12px #10b981;
+  }
+  .career-dot.now { background: #34d399; box-shadow: 0 0 12px #34d399; animation: pulseLive 2s infinite; }
+  .career-wire {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #10b981, #34d399, #10b981);
+    opacity: 0.7;
+  }
+  .goal-card .route-line {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: #34d399;
+    margin: 0 0 14px;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    background: var(--accent);
+    color: var(--btn-ink);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 800;
+    border: 0;
+    cursor: pointer;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    background: var(--bg-panel);
+    color: var(--ink-strong);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.86rem;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 36px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  footer p { margin: 0 0 4px; }
+  footer .mono { font-family: var(--mono); font-size: 0.84rem; }
+
+  /* ==========================================================================
+     9. INTERACTIVE CLI TERMINAL MODAL
+     ========================================================================== */
+  .cli-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(2, 6, 14, 0.76);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .cli-overlay.open { display: flex; }
+  .cli-window {
+    width: 100%;
+    max-width: 780px;
+    height: min(560px, 86vh);
+    background: #080d0a;
+    color: #e8f5ee;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: var(--mono);
+  }
+  .cli-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 16px;
+    background: #0f1914;
+    border-bottom: 1px solid #1f3329;
+    font-size: 0.82rem;
+  }
+  .cli-close {
+    background: transparent;
+    border: 1px solid #2b4538;
+    color: #cbd5d0;
+    border-radius: 7px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+  .cli-close:hover { border-color: #10b981; color: #34d399; }
+  .cli-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #0c1410;
+    border-bottom: 1px solid #192921;
+  }
+  .cli-chips button {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    padding: 4px 9px;
+    border-radius: 6px;
+    border: 1px solid #243b30;
+    background: #101d17;
+    color: #6ee7b7;
+    cursor: pointer;
+  }
+  .cli-chips button:hover { border-color: #10b981; color: #ffffff; }
+  .cli-output {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+  .cli-line { margin-bottom: 8px; white-space: pre-wrap; word-break: break-word; }
+  .cli-cmd { color: #34d399; }
+  .cli-accent { color: #10b981; }
+  .cli-warn { color: #fbbf24; }
+  .cli-quiz-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .cli-quiz-btns button {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #10b981;
+    background: rgba(16, 185, 129, 0.12);
+    color: #e8f5ee;
+    cursor: pointer;
+  }
+  .cli-quiz-btns button:hover { background: #10b981; color: #04130c; }
+  .cli-input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    background: #0c1510;
+    border-top: 1px solid #1f3329;
+  }
+  .cli-prompt { color: #34d399; font-size: 0.85rem; flex: none; }
+  .cli-input {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    color: #ffffff;
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    outline: none;
+  }
+
+  /* ==========================================================================
+     10. LIVE FLOATING PACKET SNIFFER BAR (COLLAPSIBLE)
+     ========================================================================== */
+  .sniffer-bar {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    z-index: 80;
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  }
+  .sniffer-bar.collapsed {
+    left: auto;
+    right: 14px;
+    width: auto;
+  }
+  .sniffer-bar.collapsed .sniffer-msg { display: none; }
+  .sniffer-tag {
+    color: var(--emerald);
+    font-weight: 800;
+    flex: none;
+  }
+  .sniffer-msg {
+    flex: 1;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sniffer-toggle {
+    background: var(--bg-panel);
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    border-radius: 7px;
+    padding: 3px 9px;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    flex: none;
+  }
+  .sniffer-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ==========================================================================
+     11. RESPONSIVE & PRINT
+     ========================================================================== */
+  @media (max-width: 780px) {
+    .cmd-nav { display: none; }
+    .inspector-strip { grid-template-columns: repeat(2, 1fr); }
+    .er-grid { grid-template-columns: repeat(2, 1fr); }
+    .gate-layout { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .er-grid { grid-template-columns: 1fr; }
+    .route-stage { margin: 12px 18px 8px; }
+    .route-nodes li { width: 62px; margin: 0 -10px; font-size: 0.7rem; }
+    .career-route { flex-direction: column; align-items: flex-start; }
+    .career-wire { width: 2px; height: 14px; margin-left: 5px; }
+  }
+  @media print {
+    .cmd-bar, #netCanvas, .packet-lab, .quick-route, .sniffer-bar, .cli-overlay, .sandbox, .skill-filters, .contact-actions { display: none !important; }
+    body { background: #fff; color: #000; padding-bottom: 0; }
+    header.hero, .goal-card { background: #fff; color: #000; border: 1px solid #999; }
+    .hero-name, .hero-role, .hero-role strong, .goal-card .sec-head h2 { color: #000; }
+    .card, .lab-card, .entry { box-shadow: none; border-color: #ccc; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <svg class="net-bg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <line x1="90" y1="80" x2="300" y2="170"/><line x1="300" y1="170" x2="520" y2="70"/>
-    <line x1="520" y1="70" x2="760" y2="180"/><line x1="760" y1="180" x2="1010" y2="90"/>
-    <line x1="300" y1="170" x2="430" y2="330"/><line x1="430" y1="330" x2="700" y2="380"/>
-    <line x1="700" y1="380" x2="760" y2="180"/><line x1="700" y1="380" x2="980" y2="320"/>
-    <line x1="980" y1="320" x2="1010" y2="90"/><line x1="90" y1="80" x2="150" y2="340"/>
-    <line x1="150" y1="340" x2="430" y2="330"/><line x1="1010" y1="90" x2="1140" y2="240"/>
-    <line x1="1140" y1="240" x2="980" y2="320"/>
-    <circle cx="90" cy="80" r="4"/><circle cx="300" cy="170" r="5"/>
-    <circle cx="520" cy="70" r="4"/><circle cx="760" cy="180" r="6" class="pulse"/>
-    <circle cx="1010" cy="90" r="4"/><circle cx="430" cy="330" r="5"/>
-    <circle cx="700" cy="380" r="4"/><circle cx="980" cy="320" r="5" class="pulse"/>
-    <circle cx="150" cy="340" r="4"/><circle cx="1140" cy="240" r="4"/>
-  </svg>
+<!-- ==================== STICKY TOP COMMAND BAR ==================== -->
+<div class="cmd-bar">
+  <div class="cmd-bar-inner">
+    <a class="brand" href="#top" aria-label="ABDO-NET Home">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>ABDO-NET</span>
+      <span class="ip-badge">10.0.1.1</span>
+    </a>
 
-  <div class="wrap">
-    <p class="status"><span class="dot-live" aria-hidden="true"></span>Looking for a CS internship &middot; networks and security</p>
-    <h1 class="name">Abdelaziz Amine Bennaddam<span class="cursor" aria-hidden="true"></span></h1>
-    <p class="role">I study Computer Science and Information Security at <strong>John Jay College</strong>.</p>
-    <p class="role">I want to be a <span class="hl">networking engineer</span>. I want to learn how computers connect and how to keep a network safe.</p>
-    <p class="meta">
-      Astoria, New York
+    <nav class="cmd-nav" aria-label="Portfolio sections">
+      <a href="#about" data-sec="about"><span class="port">:80</span> About</a>
+      <a href="#projects" data-sec="projects"><span class="port">:443</span> Projects</a>
+      <a href="#experience" data-sec="experience"><span class="port">:22</span> Experience</a>
+      <a href="#education" data-sec="education"><span class="port">:53</span> Education</a>
+      <a href="#skills" data-sec="skills"><span class="port">:161</span> Skills</a>
+      <a href="#goal" data-sec="goal"><span class="port">:179</span> My Goal</a>
+      <a href="#contact" data-sec="contact"><span class="port">:25</span> Contact</a>
+    </nav>
+
+    <div class="cmd-actions">
+      <button class="cli-btn" id="openCliBtn" type="button" title="Open CLI Terminal (` key)">&gt;_ Terminal</button>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle Light/Dark theme" title="Switch theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== HERO SECTION ==================== -->
+<header class="hero" id="top">
+  <canvas id="netCanvas" aria-hidden="true"></canvas>
+
+  <div class="wrap hero-content">
+    <p class="status-pill"><span class="dot-live" aria-hidden="true"></span>Looking for a CS internship &middot; networks and security</p>
+    <h1 class="hero-name">Abdelaziz Amine Bennaddam<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="hero-role">I study Computer Science and Information Security at <strong>John Jay College</strong>.</p>
+    <p class="hero-role">I want to be a <span class="hl">networking engineer</span>. I want to learn how computers connect and how to keep a network safe.</p>
+    <p class="hero-meta">
+      <span>Astoria, New York</span>
       <span class="sep" aria-hidden="true">|</span>
       <a href="mailto:abdou.bennaddam@gmail.com">abdou.bennaddam@gmail.com</a>
       <span class="sep" aria-hidden="true">|</span>
-      <a href="https://github.com/aaBennaddam">github.com/aaBennaddam</a>
+      <a href="https://github.com/aaBennaddam" target="_blank" rel="noopener">github.com/aaBennaddam</a>
       <span class="sep" aria-hidden="true">|</span>
-      English &middot; French &middot; Arabic
+      <span>English &middot; French &middot; Arabic</span>
     </p>
-    <nav aria-label="Portfolio sections">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a href="#goal">My Goal</a>
-      <a href="#contact">Contact</a>
-    </nav>
 
-    <div class="packet">
+    <!-- Upgraded Packet Tracer Box -->
+    <div class="packet-lab">
       <div class="packet-top">
         <p><b>How a packet travels.</b> This is what I want to learn more about. Click the button and follow the packet.</p>
-        <button class="send-btn" id="sendPacket" type="button">send packet &rarr;</button>
+        <div class="packet-controls">
+          <label class="drop-toggle">
+            <input type="checkbox" id="dropToggle">
+            <span>Simulate packet drop</span>
+          </label>
+          <button class="send-btn" id="sendPacket" type="button">send packet &rarr;</button>
+        </div>
       </div>
-      <div class="route">
+
+      <div class="route-stage">
         <div class="route-track" aria-hidden="true"></div>
         <div class="route-fill" id="routeFill" aria-hidden="true"></div>
+        <div class="packet-dot" id="packetDot" aria-hidden="true"></div>
         <ol class="route-nodes" id="routeNodes">
-          <li><span class="node" aria-hidden="true"></span>device</li>
-          <li><span class="node" aria-hidden="true"></span>switch</li>
-          <li><span class="node" aria-hidden="true"></span>router</li>
-          <li><span class="node" aria-hidden="true"></span>server</li>
+          <li>
+            <span class="node-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+            </span>
+            <span>1. device</span>
+          </li>
+          <li>
+            <span class="node-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="7" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="17" cy="12" r="1"/></svg>
+            </span>
+            <span>2. switch</span>
+          </li>
+          <li>
+            <span class="node-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+            </span>
+            <span>3. router</span>
+          </li>
+          <li>
+            <span class="node-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><circle cx="7" cy="6.5" r="1"/><circle cx="7" cy="17.5" r="1"/></svg>
+            </span>
+            <span>4. server</span>
+          </li>
         </ol>
       </div>
+
+      <div class="inspector-strip" aria-label="Live packet inspector">
+        <div class="insp-cell"><span>SRC</span><b id="inspSrc">192.168.1.10</b></div>
+        <div class="insp-cell"><span>DST</span><b id="inspDst">93.184.216.34</b></div>
+        <div class="insp-cell"><span>LAYER</span><b id="inspLayer">IDLE</b></div>
+        <div class="insp-cell"><span>TTL</span><b id="inspTtl">64</b></div>
+        <div class="insp-cell"><span>RTT</span><b id="inspRtt">--</b></div>
+      </div>
+
       <p class="packet-log" id="packetLog" aria-live="polite">$ ready. Click send packet.</p>
+    </div>
+
+    <!-- Quick-Route Topology Strip -->
+    <div class="quick-route" aria-label="Quick route navigation">
+      <span class="quick-route-label">ROUTE TO:</span>
+      <a class="route-pill" href="#about" data-route="About :80"><span class="p-tag">:80</span> About</a>
+      <a class="route-pill" href="#projects" data-route="Projects :443"><span class="p-tag">:443</span> Projects</a>
+      <a class="route-pill" href="#experience" data-route="Experience :22"><span class="p-tag">:22</span> Experience</a>
+      <a class="route-pill" href="#education" data-route="Education :53"><span class="p-tag">:53</span> Education</a>
+      <a class="route-pill" href="#skills" data-route="Skills :161"><span class="p-tag">:161</span> Skills</a>
+      <a class="route-pill" href="#goal" data-route="My Goal :179"><span class="p-tag">:179</span> My Goal</a>
+      <a class="route-pill" href="#contact" data-route="Contact :25"><span class="p-tag">:25</span> Contact</a>
     </div>
   </div>
 </header>
 
+<!-- ==================== MAIN CONTENT ==================== -->
 <main>
 <div class="wrap">
 
+  <!-- ABOUT ME -->
   <section id="about">
-    <h2>About Me</h2>
-    <p class="lede">I am a student at John Jay College. My major is Computer Science and Information Security. I want to become a networking engineer, so I am looking for a CS internship in networks or security. I like programming. I also like fixing problems one step at a time and learning how computers work.</p>
-    <p>I also did an IT assistant internship. There, I helped set up computers, fix small problems, and check network connections. I worked in recruitment and customer service too. Those jobs taught me how to talk with people, manage my time, and stay calm when work is busy. I try to work the same way in class. I am patient, I check my work, and I finish what I start.</p>
+    <div class="sec-head">
+      <h2>About Me</h2>
+      <span class="sec-port">PORT :80</span>
+      <span class="sec-line" aria-hidden="true"></span>
+    </div>
+    <div class="card">
+      <p class="lede">I am a student at John Jay College. My major is Computer Science and Information Security. I want to become a networking engineer, so I am looking for a CS internship in networks or security. I like programming. I also like fixing problems one step at a time and learning how computers work.</p>
+      <p>I also did an IT assistant internship. There, I helped set up computers, fix small problems, and check network connections. I worked in recruitment and customer service too. Those jobs taught me how to talk with people, manage my time, and stay calm when work is busy. I try to work the same way in class. I am patient, I check my work, and I finish what I start.</p>
+    </div>
   </section>
 
+  <!-- PROJECTS -->
   <section id="projects">
-    <h2>Projects</h2>
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <span class="sec-port">PORT :443</span>
+      <span class="sec-line" aria-hidden="true"></span>
+    </div>
 
-    <article class="project">
-      <h3>Security+ Practice Chatbot</h3>
-      <p class="kind">security &middot; HTML &middot; JavaScript</p>
-      <p>I made this chatbot so I can practice for Security+. It has quiz mode and learn mode, and it shows my score. In learn mode, I type a question. The chatbot looks for the closest question it has and shows me the answer. It is only one HTML file, so I can open it in a browser. It does not need a server.</p>
-      <ul>
-        <li>Quiz mode: I answer questions and see my score</li>
-        <li>Learn mode: I type a question and get an answer</li>
-        <li>I built it with HTML, CSS, and JavaScript</li>
-      </ul>
+    <div class="labs-grid">
 
-      <div class="chat-demo">
-        <p class="try">Try one question from quiz mode:</p>
-        <p class="chat-bubble">An email pretends to be from your bank and asks you to log in through its link. What is this attack called?</p>
-        <div class="chat-opts" id="chatOpts">
-          <button type="button" data-right="false">Malware</button>
-          <button type="button" data-right="true">Phishing</button>
-          <button type="button" data-right="false">Firewall</button>
+      <!-- LAB 01: Security+ Practice Chatbot -->
+      <article class="lab-card">
+        <div class="lab-header">
+          <h3>Security+ Practice Chatbot</h3>
+          <span class="lab-badge">LAB 01</span>
         </div>
-        <p class="chat-result" id="chatResult" aria-live="polite">Score: 0 / 1</p>
-      </div>
-      <a class="project-link" href="chatbot.html" target="_blank" rel="noopener">Try the chatbot &rarr;</a>
-    </article>
+        <p class="lab-kind">security &middot; HTML &middot; JavaScript</p>
+        <p>I made this chatbot so I can practice for Security+. It has quiz mode and learn mode, and it shows my score. In learn mode, I type a question. The chatbot looks for the closest question it has and shows me the answer. It is only one HTML file, so I can open it in a browser. It does not need a server.</p>
+        <ul>
+          <li>Quiz mode: I answer questions and see my score</li>
+          <li>Learn mode: I type a question and get an answer</li>
+          <li>I built it with HTML, CSS, and JavaScript</li>
+        </ul>
 
-    <article class="project">
-      <h3>MIPS Temperature Sensor Program</h3>
-      <p class="kind">computer architecture &middot; MIPS assembly</p>
-      <p>For this project, I wrote a program in MIPS assembly. It takes 12 temperature readings from a sensor. It changes the temperatures from Celsius to Fahrenheit. It also finds the average, the highest temperature, the lowest temperature, and the number of anomalies. This was not easy at first, but I learned a lot from it.</p>
-
-      <div class="unit-toggle" role="group" aria-label="Temperature unit">
-        <button type="button" id="unitC" aria-pressed="true">&deg;C</button>
-        <button type="button" id="unitF" aria-pressed="false">&deg;F</button>
-      </div>
-
-      <div class="stats" aria-label="Program results">
-        <div class="stat"><b data-c="26&deg;C" data-f="78.8&deg;F">26&deg;C</b><span>Average</span></div>
-        <div class="stat"><b data-c="35&deg;C" data-f="95&deg;F">35&deg;C</b><span>Maximum</span></div>
-        <div class="stat"><b data-c="18&deg;C" data-f="64.4&deg;F">18&deg;C</b><span>Minimum</span></div>
-        <div class="stat"><b>3</b><span>Anomalies</span></div>
-      </div>
-
-      <ul>
-        <li>It works with 12 temperature readings</li>
-        <li>It changes Celsius to Fahrenheit. Try the &deg;C / &deg;F buttons above</li>
-        <li>It finds the average, maximum, and minimum in assembly</li>
-        <li>It counts the anomalies</li>
-      </ul>
-    </article>
-
-    <article class="project">
-      <h3>Retail Store Database Design</h3>
-      <p class="kind">database design &middot; ER diagram &middot; normalization</p>
-      <p>I made a database design for a retail store. The database has customers, products, orders, order details, suppliers, and payments. With this, the store can keep information about sales and products in one place.</p>
-      <p class="site-map" aria-label="Tables in the database"><b>customers</b> &rarr; orders &rarr; order details &rarr; products<br><b>suppliers</b> &rarr; products &nbsp;&middot;&nbsp; <b>orders</b> &rarr; payments</p>
-      <ul>
-        <li>ER diagram with the tables and how they connect</li>
-        <li>Primary keys and foreign keys link the tables</li>
-        <li>One-to-many relationships, for example one customer can have many orders</li>
-        <li>Normalization in 1NF, 2NF, and 3NF, so the same data is not repeated</li>
-      </ul>
-    </article>
-
-    <article class="project">
-      <h3>How Computers Think with Logic</h3>
-      <p class="kind">Boolean algebra &amp; digital logic &middot; class presentation</p>
-      <p>In this class presentation, I talked about Boolean algebra and digital logic. I used a switch and a light as my example. When the switch is on, the light is on. When the switch is off, the light is off. A logic gate works in a similar way. It gives 1 or 0, depending on the inputs.</p>
-      <p>I also explained how many small true and false decisions work together inside a computer. You can try my example below.</p>
-
-      <div class="gate-demo">
-        <p class="try">Try it: two switches, one light</p>
-        <p class="hint">Try switch A and switch B. With AND, both switches must be on. With OR, one switch is enough.</p>
-        <div class="gate-row">
-          <div class="switches">
-            <div class="switch-unit">
-              <button class="switch-btn" id="switchA" type="button" aria-pressed="true" aria-label="Switch A"></button>
-              <span class="lbl">A = <span id="valA">1</span></span>
-            </div>
-            <div class="switch-unit">
-              <button class="switch-btn" id="switchB" type="button" aria-pressed="true" aria-label="Switch B"></button>
-              <span class="lbl">B = <span id="valB">1</span></span>
-            </div>
+        <div class="sandbox">
+          <div class="chat-demo-top">
+            <p class="try">Try one question from quiz mode:</p>
+            <button class="mini-btn" id="nextQuizBtn" type="button">Next sample question &rarr;</button>
           </div>
-          <div class="gate-pick" role="group" aria-label="Logic gate">
-            <button type="button" id="gateAnd" aria-pressed="true">AND</button>
-            <button type="button" id="gateOr" aria-pressed="false">OR</button>
-          </div>
-          <div class="gate-out">
-            <span class="led on" id="led" aria-hidden="true"></span>
-            <p class="gate-formula" id="gateFormula" aria-live="polite">A AND B = <b>1</b> &middot; light ON</p>
+          <p class="chat-bubble" id="chatQuestion">An email pretends to be from your bank and asks you to log in through its link. What is this attack called?</p>
+          <div class="chat-opts" id="chatOpts"></div>
+          <div class="chat-foot">
+            <p class="chat-result" id="chatResult" aria-live="polite">Score: 0 / 0</p>
           </div>
         </div>
-      </div>
-    </article>
 
-    <article class="project">
-      <h3>Video Game Addiction Awareness Website</h3>
-      <p class="kind">web project &middot; HTML &middot; NetBeans</p>
-      <p>I made a small website in NetBeans about video game addiction. The website has pages about the causes, effects, prevention, and solutions. I also added images to the pages.</p>
-      <p class="site-map" aria-label="Pages in the website"><b>home</b> &rarr; causes &rarr; effects &rarr; prevention &rarr; solutions</p>
-      <p>This project helped me learn HTML. I learned how to organize the pages so a visitor can read about the topic step by step.</p>
-    </article>
+        <div class="lab-actions">
+          <a class="project-link" href="chatbot.html" target="_blank" rel="noopener">Try the chatbot &rarr;</a>
+          <span class="meta-pill">90 SY0-701 questions &middot; single HTML file</span>
+        </div>
+      </article>
+
+      <!-- LAB 02: MIPS Temperature Sensor Program -->
+      <article class="lab-card">
+        <div class="lab-header">
+          <h3>MIPS Temperature Sensor Program</h3>
+          <span class="lab-badge">LAB 02</span>
+        </div>
+        <p class="lab-kind">computer architecture &middot; MIPS assembly</p>
+        <p>For this project, I wrote a program in MIPS assembly. It takes 12 temperature readings from a sensor. It changes the temperatures from Celsius to Fahrenheit. It also finds the average, the highest temperature, the lowest temperature, and the number of anomalies. This was not easy at first, but I learned a lot from it.</p>
+
+        <div class="sandbox">
+          <div class="mips-controls">
+            <div class="unit-toggle" role="group" aria-label="Temperature unit">
+              <button type="button" id="unitC" aria-pressed="true">&deg;C</button>
+              <button type="button" id="unitF" aria-pressed="false">&deg;F</button>
+            </div>
+            <button class="mini-btn" id="runMipsScan" type="button">Run MIPS scan &rarr;</button>
+          </div>
+
+          <div class="stats-grid" aria-label="Program results">
+            <div class="stat-tile"><b data-c="26&deg;C" data-f="78.8&deg;F">26&deg;C</b><span>Average</span></div>
+            <div class="stat-tile"><b data-c="35&deg;C" data-f="95&deg;F">35&deg;C</b><span>Maximum</span></div>
+            <div class="stat-tile"><b data-c="18&deg;C" data-f="64.4&deg;F">18&deg;C</b><span>Minimum</span></div>
+            <div class="stat-tile"><b class="anom-val">3</b><span>Anomalies</span></div>
+          </div>
+
+          <div class="mips-chart-wrap">
+            <div class="mips-bars" id="mipsBars" aria-label="12 sensor temperature readings"></div>
+            <div class="mips-readout">
+              <span id="mipsSelectedInfo">Hover or click any reading bar (1–12) to inspect.</span>
+              <span>Threshold: <b>&gt;32&deg;C = ANOMALY</b></span>
+            </div>
+          </div>
+
+          <div class="mips-regs" aria-label="Simulated MIPS registers">
+            <span class="reg-chip">$t0 idx: <b id="regIdx">0</b></span>
+            <span class="reg-chip">$t1 sum: <b id="regSum">0</b></span>
+            <span class="reg-chip">$t2 min: <b id="regMin">--</b></span>
+            <span class="reg-chip">$t3 max: <b id="regMax">--</b></span>
+            <span class="reg-chip">$t4 anom: <b id="regAnom">0</b></span>
+          </div>
+        </div>
+
+        <ul>
+          <li>It works with 12 temperature readings</li>
+          <li>It changes Celsius to Fahrenheit. Try the &deg;C / &deg;F buttons above</li>
+          <li>It finds the average, maximum, and minimum in assembly</li>
+          <li>It counts the anomalies</li>
+        </ul>
+      </article>
+
+      <!-- LAB 03: Retail Store Database Design -->
+      <article class="lab-card">
+        <div class="lab-header">
+          <h3>Retail Store Database Design</h3>
+          <span class="lab-badge">LAB 03</span>
+        </div>
+        <p class="lab-kind">database design &middot; ER diagram &middot; normalization</p>
+        <p>I made a database design for a retail store. The database has customers, products, orders, order details, suppliers, and payments. With this, the store can keep information about sales and products in one place.</p>
+        <p class="site-map" aria-label="Tables in the database"><b>customers</b> &rarr; orders &rarr; order details &rarr; products<br><b>suppliers</b> &rarr; products &nbsp;&middot;&nbsp; <b>orders</b> &rarr; payments</p>
+
+        <div class="sandbox">
+          <div class="er-grid" id="erGrid" role="group" aria-label="Interactive ER schema tables"></div>
+          <div class="er-status" id="erStatus" aria-live="polite">Click any table above to inspect its primary/foreign key relationships.</div>
+        </div>
+
+        <ul>
+          <li>ER diagram with the tables and how they connect</li>
+          <li>Primary keys and foreign keys link the tables</li>
+          <li>One-to-many relationships, for example one customer can have many orders</li>
+          <li>Normalization in 1NF, 2NF, and 3NF, so the same data is not repeated</li>
+        </ul>
+      </article>
+
+      <!-- LAB 04: How Computers Think with Logic -->
+      <article class="lab-card">
+        <div class="lab-header">
+          <h3>How Computers Think with Logic</h3>
+          <span class="lab-badge">LAB 04</span>
+        </div>
+        <p class="lab-kind">Boolean algebra &amp; digital logic &middot; class presentation</p>
+        <p>In this class presentation, I talked about Boolean algebra and digital logic. I used a switch and a light as my example. When the switch is on, the light is on. When the switch is off, the light is off. A logic gate works in a similar way. It gives 1 or 0, depending on the inputs.</p>
+        <p>I also explained how many small true and false decisions work together inside a computer. You can try my example below.</p>
+
+        <div class="sandbox gate-demo">
+          <p class="try">Try it: two switches, one light</p>
+          <p class="hint">Try switch A and switch B. With AND, both switches must be on. With OR, one switch is enough.</p>
+
+          <div class="gate-layout">
+            <div>
+              <div class="gate-controls-row">
+                <div class="switches">
+                  <div class="switch-unit">
+                    <button class="switch-btn" id="switchA" type="button" aria-pressed="true" aria-label="Switch A"></button>
+                    <span class="lbl">A = <span id="valA">1</span></span>
+                  </div>
+                  <div class="switch-unit">
+                    <button class="switch-btn" id="switchB" type="button" aria-pressed="true" aria-label="Switch B"></button>
+                    <span class="lbl">B = <span id="valB">1</span></span>
+                  </div>
+                </div>
+                <div class="gate-pick" role="group" aria-label="Logic gate">
+                  <button type="button" id="gateAnd" aria-pressed="true">AND</button>
+                  <button type="button" id="gateOr" aria-pressed="false">OR</button>
+                </div>
+              </div>
+
+              <div class="circuit-svg-box">
+                <svg class="circuit-svg" viewBox="0 0 360 110" aria-label="Interactive logic gate circuit">
+                  <path id="wireA" class="wire on" d="M 18 32 L 130 32" />
+                  <path id="wireB" class="wire on" d="M 18 78 L 130 78" />
+                  <path id="wireOut" class="wire on" d="M 220 55 L 332 55" />
+                  <text x="6" y="36" fill="currentColor" font-family="monospace" font-size="13" font-weight="700">A</text>
+                  <text x="6" y="82" fill="currentColor" font-family="monospace" font-size="13" font-weight="700">B</text>
+                  <path id="gateShape" d="M 130 18 L 172 18 A 37 37 0 0 1 172 92 L 130 92 Z" fill="var(--bg-panel)" stroke="var(--accent)" stroke-width="2.5" />
+                  <text id="gateSvgLabel" x="166" y="60" text-anchor="middle" fill="var(--ink-strong)" font-family="monospace" font-size="14" font-weight="800">AND</text>
+                  <circle id="svgLed" cx="342" cy="55" r="10" fill="var(--accent)" />
+                </svg>
+              </div>
+
+              <div class="gate-out-bar">
+                <span class="led on" id="led" aria-hidden="true"></span>
+                <p class="gate-formula" id="gateFormula" aria-live="polite">A AND B = <b>1</b> &middot; light ON</p>
+              </div>
+            </div>
+
+            <table class="truth-table" aria-label="Truth table">
+              <thead>
+                <tr><th>A</th><th>B</th><th id="ttHead">A AND B</th></tr>
+              </thead>
+              <tbody id="truthBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- LAB 05: Video Game Addiction Awareness Website -->
+      <article class="lab-card">
+        <div class="lab-header">
+          <h3>Video Game Addiction Awareness Website</h3>
+          <span class="lab-badge">LAB 05</span>
+        </div>
+        <p class="lab-kind">web project &middot; HTML &middot; NetBeans</p>
+        <p>I made a small website in NetBeans about video game addiction. The website has pages about the causes, effects, prevention, and solutions. I also added images to the pages.</p>
+        <p class="site-map" aria-label="Pages in the website"><b>home</b> &rarr; causes &rarr; effects &rarr; prevention &rarr; solutions</p>
+
+        <div class="sandbox">
+          <div class="mini-browser">
+            <div class="browser-chrome">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-url" id="browserUrl">netbeans://awareness-site/index.html</div>
+            </div>
+            <div class="browser-tabs" id="browserTabs" role="tablist" aria-label="Website pages"></div>
+            <div class="browser-view" id="browserView" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <p>This project helped me learn HTML. I learned how to organize the pages so a visitor can read about the topic step by step.</p>
+      </article>
+
+    </div>
   </section>
 
+  <!-- EXPERIENCE -->
   <section id="experience">
-    <h2>Experience</h2>
+    <div class="sec-head">
+      <h2>Experience</h2>
+      <span class="sec-port">PORT :22</span>
+      <span class="sec-line" aria-hidden="true"></span>
+    </div>
     <div class="timeline">
       <div class="entry">
         <h3>IT Assistant Intern</h3>
+        <div class="metric-row">
+          <span class="metric-badge">82 computers</span>
+          <span class="metric-badge">72 issues fixed</span>
+          <span class="metric-badge">16 tech expo talks</span>
+        </div>
         <p>In my internship, I helped with the computers at work. I documented 82 computers and helped fix 72 troubleshooting problems. I installed software, set up Windows and drivers, and helped with printers. I also checked network connection problems. I wrote the computer information, the problem, and the status in a spreadsheet. This helped us make tickets and follow the work.</p>
         <p>I also worked on a Green Jobs and Social Media project. I researched green jobs and helped make a flyer and a display board. At a tech expo, I talked with 16 people about green jobs and how they can sign up.</p>
       </div>
@@ -546,8 +2008,13 @@
     </div>
   </section>
 
+  <!-- EDUCATION -->
   <section id="education">
-    <h2>Education</h2>
+    <div class="sec-head">
+      <h2>Education</h2>
+      <span class="sec-port">PORT :53</span>
+      <span class="sec-line" aria-hidden="true"></span>
+    </div>
     <div class="timeline">
       <div class="entry">
         <h3>John Jay College</h3>
@@ -562,57 +2029,94 @@
     </div>
   </section>
 
+  <!-- SKILLS -->
   <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div>
-        <h3>Technical</h3>
-        <ul class="chips">
-          <li class="mono">TCP/IP</li>
-          <li>Computer networks</li>
-          <li>Basic network troubleshooting</li>
-          <li>Windows and driver setup</li>
-          <li>Printer setup and connectivity</li>
-          <li>Documentation and tickets</li>
-          <li class="mono">C++</li>
-          <li class="mono">Python</li>
-          <li>Algorithms</li>
-          <li>Computer architecture</li>
-          <li>Information security basics</li>
-          <li class="mono">MIPS assembly</li>
-          <li class="mono">HTML / JavaScript</li>
-          <li>Microsoft Office</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Personal</h3>
-        <ul class="chips">
-          <li>Communication</li>
-          <li>Teamwork</li>
-          <li>Customer service</li>
-          <li>Patience</li>
-          <li>Working under pressure</li>
-        </ul>
-      </div>
+    <div class="sec-head">
+      <h2>Skills</h2>
+      <span class="sec-port">PORT :161</span>
+      <span class="sec-line" aria-hidden="true"></span>
     </div>
-    <p><strong>Languages:</strong> English, French, and Arabic.</p>
+    <div class="card">
+      <div class="skill-filters" id="skillFilters" role="group" aria-label="Filter skills">
+        <button type="button" class="active" data-filter="all">All</button>
+        <button type="button" data-filter="net">Networks &amp; IT</button>
+        <button type="button" data-filter="prog">Programming &amp; Systems</button>
+        <button type="button" data-filter="pers">Personal</button>
+      </div>
+
+      <div class="skills-grid">
+        <div>
+          <h3>Technical</h3>
+          <ul class="chips" id="techChips">
+            <li class="mono" data-cat="net">TCP/IP</li>
+            <li data-cat="net">Computer networks</li>
+            <li data-cat="net">Basic network troubleshooting</li>
+            <li data-cat="net">Windows and driver setup</li>
+            <li data-cat="net">Printer setup and connectivity</li>
+            <li data-cat="net">Documentation and tickets</li>
+            <li class="mono" data-cat="prog">C++</li>
+            <li class="mono" data-cat="prog">Python</li>
+            <li data-cat="prog">Algorithms</li>
+            <li data-cat="prog">Computer architecture</li>
+            <li data-cat="net">Information security basics</li>
+            <li class="mono" data-cat="prog">MIPS assembly</li>
+            <li class="mono" data-cat="prog">HTML / JavaScript</li>
+            <li data-cat="net">Microsoft Office</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Personal</h3>
+          <ul class="chips" id="persChips">
+            <li data-cat="pers">Communication</li>
+            <li data-cat="pers">Teamwork</li>
+            <li data-cat="pers">Customer service</li>
+            <li data-cat="pers">Patience</li>
+            <li data-cat="pers">Working under pressure</li>
+          </ul>
+        </div>
+      </div>
+      <p><strong>Languages:</strong> English, French, and Arabic.</p>
+    </div>
   </section>
 
+  <!-- MY GOAL -->
   <section id="goal">
-    <div class="goal">
-      <h2>My Goal</h2>
+    <div class="goal-card">
+      <div class="sec-head">
+        <h2>My Goal</h2>
+        <span class="sec-port">PORT :179</span>
+        <span class="sec-line" aria-hidden="true"></span>
+      </div>
+      <div class="career-route" aria-hidden="true">
+        <div class="career-node"><span class="career-dot"></span> student</div>
+        <div class="career-wire"></div>
+        <div class="career-node"><span class="career-dot now"></span> CS internship</div>
+        <div class="career-wire"></div>
+        <div class="career-node"><span class="career-dot"></span> networking engineer</div>
+      </div>
       <p class="route-line">student &rarr; CS internship &rarr; networking engineer</p>
       <p>I want to become a networking engineer. I am looking for a CS internship or an entry-level job in computer networks and security. I want to use what I learned in programming and problem solving. I also want to learn from people who already work in this field. My major is computer science and information security, so I care about networks that work well and are safe. I work hard. If I do not understand something, I ask questions. I also finish what I start.</p>
     </div>
   </section>
 
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <p><strong>Abdelaziz Amine Bennaddam</strong><br>
-    Astoria, New York<br>
-    <a href="mailto:abdou.bennaddam@gmail.com">abdou.bennaddam@gmail.com</a><br>
-    <a href="https://github.com/aaBennaddam">github.com/aaBennaddam</a></p>
-    <a class="email-btn" href="mailto:abdou.bennaddam@gmail.com">Send me an email</a>
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-head">
+      <h2>Contact</h2>
+      <span class="sec-port">PORT :25</span>
+      <span class="sec-line" aria-hidden="true"></span>
+    </div>
+    <div class="card">
+      <p><strong>Abdelaziz Amine Bennaddam</strong><br>
+      Astoria, New York<br>
+      <a href="mailto:abdou.bennaddam@gmail.com">abdou.bennaddam@gmail.com</a><br>
+      <a href="https://github.com/aaBennaddam" target="_blank" rel="noopener">github.com/aaBennaddam</a></p>
+      <div class="contact-actions">
+        <a class="btn-primary" href="mailto:abdou.bennaddam@gmail.com">Send me an email</a>
+        <button class="btn-secondary" id="copyEmailBtn" type="button">Copy email</button>
+        <button class="btn-secondary" id="contactCliBtn" type="button">&gt;_ Open Terminal</button>
+      </div>
+    </div>
   </section>
 
 </div>
@@ -625,69 +2129,585 @@
   </div>
 </footer>
 
+<!-- ==================== INTERACTIVE CLI TERMINAL MODAL ==================== -->
+<div class="cli-overlay" id="cliOverlay" role="dialog" aria-modal="true" aria-label="Interactive CLI Terminal">
+  <div class="cli-window">
+    <div class="cli-titlebar">
+      <span>abdo@johnjay: ~ (NOC Interactive Shell)</span>
+      <button class="cli-close" id="closeCliBtn" type="button">ESC / Close</button>
+    </div>
+    <div class="cli-chips" id="cliChips">
+      <button type="button" data-cmd="help">help</button>
+      <button type="button" data-cmd="whoami">whoami</button>
+      <button type="button" data-cmd="ls projects">ls projects</button>
+      <button type="button" data-cmd="traceroute goal">traceroute goal</button>
+      <button type="button" data-cmd="cat about.txt">cat about.txt</button>
+      <button type="button" data-cmd="cat skills.txt">cat skills.txt</button>
+      <button type="button" data-cmd="quiz">quiz</button>
+      <button type="button" data-cmd="ping contact">ping contact</button>
+      <button type="button" data-cmd="clear">clear</button>
+    </div>
+    <div class="cli-output" id="cliOutput" aria-live="polite"></div>
+    <div class="cli-input-row">
+      <span class="cli-prompt">abdo@johnjay:~$</span>
+      <input class="cli-input" id="cliInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command (try 'help')...">
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FLOATING PACKET SNIFFER BAR ==================== -->
+<div class="sniffer-bar" id="snifferBar" aria-live="polite">
+  <span class="sniffer-tag">[PACKET LOG]</span>
+  <span class="sniffer-msg" id="snifferMsg">10.0.1.1 -> READY · Listening on ports :80 :443 :22 :53 :161 :179 :25</span>
+  <button class="sniffer-toggle" id="snifferToggle" type="button">Hide</button>
+</div>
+
 <script>
 (function () {
   "use strict";
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---- Packet journey ---- */
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* =========================================================================
+     0. PACKET SNIFFER LOGGER
+     ========================================================================= */
+  var snifferBar = document.getElementById("snifferBar");
+  var snifferMsg = document.getElementById("snifferMsg");
+  var snifferToggle = document.getElementById("snifferToggle");
+  var pktSeq = 1;
+
+  function logPacket(proto, info) {
+    var now = new Date();
+    var ts = now.toTimeString().slice(0, 8);
+    snifferMsg.textContent = "#" + (pktSeq++) + " [" + ts + "] " + proto + " · " + info;
+  }
+
+  snifferToggle.addEventListener("click", function () {
+    var collapsed = snifferBar.classList.toggle("collapsed");
+    snifferToggle.textContent = collapsed ? "Show Log" : "Hide";
+  });
+
+  /* =========================================================================
+     1. THEME TOGGLE (Dark NOC Default / Crisp Light Blueprint)
+     ========================================================================= */
+  var themeToggle = document.getElementById("themeToggle");
+  var rootEl = document.documentElement;
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem("abdo-theme"); } catch (e) {}
+  if (savedTheme === "light" || savedTheme === "dark") {
+    rootEl.setAttribute("data-theme", savedTheme);
+  }
+  themeToggle.addEventListener("click", function () {
+    var next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    rootEl.setAttribute("data-theme", next);
+    try { localStorage.setItem("abdo-theme", next); } catch (e) {}
+    logPacket("UI", "Switched console theme to " + next.toUpperCase());
+  });
+
+  /* =========================================================================
+     2. ACTIVE NAV ON SCROLL & QUICK-ROUTE LOGGING
+     ========================================================================= */
+  var navLinks = document.querySelectorAll(".cmd-nav a");
+  var sections = document.querySelectorAll("main section[id]");
+
+  function updateActiveNav() {
+    var scrollPos = window.scrollY + 120;
+    var currentId = "";
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= scrollPos) {
+        currentId = sections[i].id;
+      }
+    }
+    for (var j = 0; j < navLinks.length; j++) {
+      navLinks[j].classList.toggle("active", navLinks[j].getAttribute("data-sec") === currentId);
+    }
+  }
+  window.addEventListener("scroll", updateActiveNav, { passive: true });
+  updateActiveNav();
+
+  var routePills = document.querySelectorAll(".route-pill");
+  for (var r = 0; r < routePills.length; r++) {
+    routePills[r].addEventListener("click", function () {
+      logPacket("ROUTE", "GET " + this.getAttribute("data-route") + " -> 200 OK");
+    });
+  }
+
+  /* =========================================================================
+     3. HERO ANIMATED NETWORK CANVAS
+     ========================================================================= */
+  var canvas = document.getElementById("netCanvas");
+  var ctx = canvas.getContext("2d");
+  var nodesArr = [];
+  var pulses = [];
+  var pointer = { x: -999, y: -999 };
+  var heroEl = document.getElementById("top");
+
+  function resizeCanvas() {
+    var rect = heroEl.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var count = Math.min(34, Math.max(16, Math.floor(rect.width / 38)));
+    nodesArr = [];
+    for (var i = 0; i < count; i++) {
+      nodesArr.push({
+        x: Math.random() * rect.width,
+        y: Math.random() * rect.height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: 2 + Math.random() * 2.2
+      });
+    }
+  }
+
+  heroEl.addEventListener("mousemove", function (e) {
+    var rect = heroEl.getBoundingClientRect();
+    pointer.x = e.clientX - rect.left;
+    pointer.y = e.clientY - rect.top;
+  });
+  heroEl.addEventListener("mouseleave", function () {
+    pointer.x = -999;
+    pointer.y = -999;
+  });
+
+  function drawNetwork() {
+    var rect = heroEl.getBoundingClientRect();
+    ctx.clearRect(0, 0, rect.width, rect.height);
+
+    for (var i = 0; i < nodesArr.length; i++) {
+      var n = nodesArr[i];
+      if (!reducedMotion) {
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > rect.width) n.vx *= -1;
+        if (n.y < 0 || n.y > rect.height) n.vy *= -1;
+
+        var dx = n.x - pointer.x;
+        var dy = n.y - pointer.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 110 && dist > 1) {
+          n.x += (dx / dist) * 0.45;
+          n.y += (dy / dist) * 0.45;
+        }
+      }
+
+      for (var j = i + 1; j < nodesArr.length; j++) {
+        var m = nodesArr[j];
+        var ddx = n.x - m.x;
+        var ddy = n.y - m.y;
+        var d = Math.sqrt(ddx * ddx + ddy * ddy);
+        if (d < 165) {
+          ctx.strokeStyle = "rgba(16, 185, 129, " + (0.24 * (1 - d / 165)).toFixed(3) + ")";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(m.x, m.y);
+          ctx.stroke();
+
+          if (!reducedMotion && pulses.length < 8 && Math.random() < 0.0012) {
+            pulses.push({ a: n, b: m, t: 0 });
+          }
+        }
+      }
+
+      ctx.fillStyle = "rgba(52, 211, 153, 0.72)";
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    for (var p = pulses.length - 1; p >= 0; p--) {
+      var pl = pulses[p];
+      pl.t += 0.018;
+      if (pl.t >= 1) {
+        pulses.splice(p, 1);
+        continue;
+      }
+      var px = pl.a.x + (pl.b.x - pl.a.x) * pl.t;
+      var py = pl.a.y + (pl.b.y - pl.a.y) * pl.t;
+      ctx.fillStyle = "#34d399";
+      ctx.beginPath();
+      ctx.arc(px, py, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (!reducedMotion) {
+      requestAnimationFrame(drawNetwork);
+    }
+  }
+
+  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("load", function () {
+    resizeCanvas();
+    drawNetwork();
+  });
+
+  /* =========================================================================
+     4. INTERACTIVE PACKET TRACER LAB (WITH DROP & TCP RETRANSMIT)
+     ========================================================================= */
   var sendBtn = document.getElementById("sendPacket");
-  var log = document.getElementById("packetLog");
-  var fill = document.getElementById("routeFill");
-  var nodes = document.querySelectorAll("#routeNodes li");
-  var steps = [
-    "$ The packet starts on your device.",
-    "$ The switch sends it inside the local network.",
-    "$ The router sends it to the right network.",
-    "$ The server got it. Now the reply comes back."
-  ];
-  var widths = ["0%", "33.33%", "66.66%", "100%"];
-  var busy = false;
+  var dropToggle = document.getElementById("dropToggle");
+  var packetLog = document.getElementById("packetLog");
+  var routeFill = document.getElementById("routeFill");
+  var packetDot = document.getElementById("packetDot");
+  var routeNodes = document.querySelectorAll("#routeNodes li");
+  var inspLayer = document.getElementById("inspLayer");
+  var inspTtl = document.getElementById("inspTtl");
+  var inspRtt = document.getElementById("inspRtt");
 
-  function resetRoute() {
-    fill.style.width = "0%";
-    for (var i = 0; i < nodes.length; i++) nodes[i].classList.remove("lit");
+  var normalSteps = [
+    { msg: "$ The packet starts on your device.", pct: "0%", layer: "L1/L2 Frame", ttl: "64", rtt: "1ms" },
+    { msg: "$ The switch sends it inside the local network.", pct: "33.33%", layer: "L2 MAC Switch", ttl: "64", rtt: "4ms" },
+    { msg: "$ The router sends it to the right network.", pct: "66.66%", layer: "L3 IP Packet", ttl: "63", rtt: "9ms" },
+    { msg: "$ The server got it. Now the reply comes back.", pct: "100%", layer: "L4 TCP ACK", ttl: "62", rtt: "14ms" }
+  ];
+  var packetBusy = false;
+
+  function resetPacketUI() {
+    routeFill.style.width = "0%";
+    routeFill.classList.remove("warn");
+    packetDot.style.left = "0%";
+    packetDot.classList.remove("active", "dropped");
+    packetLog.classList.remove("warn", "ok");
+    for (var i = 0; i < routeNodes.length; i++) {
+      routeNodes[i].classList.remove("lit", "drop-hit");
+    }
+  }
+
+  function runNormalSequence(startDelay, onComplete) {
+    var idx = 0;
+    packetDot.classList.add("active");
+    function hop() {
+      var st = normalSteps[idx];
+      routeNodes[idx].classList.add("lit");
+      routeFill.style.width = st.pct;
+      packetDot.style.left = st.pct;
+      packetLog.textContent = st.msg;
+      inspLayer.textContent = st.layer;
+      inspTtl.textContent = st.ttl;
+      inspRtt.textContent = st.rtt;
+      idx++;
+      if (idx < normalSteps.length) {
+        setTimeout(hop, reducedMotion ? 80 : 620);
+      } else {
+        setTimeout(function () {
+          packetLog.textContent = "$ Done. The packet arrived and the reply came back.";
+          packetLog.classList.add("ok");
+          if (onComplete) onComplete();
+        }, reducedMotion ? 80 : 620);
+      }
+    }
+    setTimeout(hop, startDelay);
   }
 
   sendBtn.addEventListener("click", function () {
-    if (busy) return;
-    busy = true;
+    if (packetBusy) return;
+    packetBusy = true;
     sendBtn.disabled = true;
-    resetRoute();
-    var i = 0;
-    function hop() {
-      nodes[i].classList.add("lit");
-      fill.style.width = widths[i];
-      log.textContent = steps[i];
-      i++;
-      if (i < steps.length) {
-        setTimeout(hop, reduced ? 60 : 620);
-      } else {
-        setTimeout(function () {
-          log.textContent = "$ Done. The packet arrived and the reply came back.";
+    resetPacketUI();
+
+    if (!dropToggle.checked) {
+      logPacket("ICMP/TCP", "Sending packet 192.168.1.10 -> 93.184.216.34");
+      runNormalSequence(reducedMotion ? 40 : 160, function () {
+        sendBtn.disabled = false;
+        packetBusy = false;
+        logPacket("TCP ACK", "Reply received in 14ms (TTL=62)");
+      });
+    } else {
+      logPacket("TCP", "Sending packet with drop simulation enabled");
+      packetDot.classList.add("active");
+      setTimeout(function () {
+        routeNodes[0].classList.add("lit");
+        packetLog.textContent = normalSteps[0].msg;
+        inspLayer.textContent = "L1/L2 Frame";
+        inspTtl.textContent = "64";
+        inspRtt.textContent = "1ms";
+      }, reducedMotion ? 40 : 150);
+
+      setTimeout(function () {
+        routeNodes[1].classList.add("lit");
+        routeFill.style.width = "33.33%";
+        packetDot.style.left = "33.33%";
+        packetLog.textContent = normalSteps[1].msg;
+        inspLayer.textContent = "L2 MAC Switch";
+        inspRtt.textContent = "4ms";
+      }, reducedMotion ? 100 : 720);
+
+      setTimeout(function () {
+        routeNodes[2].classList.add("drop-hit");
+        routeFill.classList.add("warn");
+        routeFill.style.width = "66.66%";
+        packetDot.style.left = "66.66%";
+        packetDot.classList.add("dropped");
+        packetLog.classList.add("warn");
+        packetLog.textContent = "$ Router dropped packet (timeout). Retransmitting via TCP...";
+        inspLayer.textContent = "L3 DROP / RTO";
+        inspTtl.textContent = "63";
+        inspRtt.textContent = "TIMEOUT";
+        logPacket("WARN", "Router dropped packet -> TCP retransmit triggered");
+      }, reducedMotion ? 180 : 1320);
+
+      setTimeout(function () {
+        resetPacketUI();
+        runNormalSequence(reducedMotion ? 50 : 200, function () {
           sendBtn.disabled = false;
-          busy = false;
-        }, reduced ? 60 : 620);
-      }
+          packetBusy = false;
+          logPacket("TCP RETRY", "Retransmitted packet delivered (14ms)");
+        });
+      }, reducedMotion ? 320 : 2400);
     }
-    setTimeout(hop, reduced ? 30 : 180);
   });
 
-  /* ---- MIPS temperature unit toggle ---- */
+  /* =========================================================================
+     5. LAB 01: SECURITY+ QUIZ PREVIEW (4 REAL SY0-701 QUESTIONS)
+     ========================================================================= */
+  var quizQuestions = [
+    {
+      q: "An email pretends to be from your bank and asks you to log in through its link. What is this attack called?",
+      opts: ["Malware", "Phishing", "Firewall"],
+      ans: 1,
+      explain: "Phishing"
+    },
+    {
+      q: "A company prevented direct access from database administrators' workstations to the database server segment. Which should a DBA use to access the database servers?",
+      opts: ["Jump server", "Load balancer", "HSM"],
+      ans: 0,
+      explain: "Jump server"
+    },
+    {
+      q: "An organization's internet-facing website was compromised when an attacker exploited a buffer overflow. What should they deploy to best protect against similar attacks?",
+      opts: ["SD-WAN", "WAF", "TLS"],
+      ans: 1,
+      explain: "WAF (Web Application Firewall)"
+    },
+    {
+      q: "Which of the following is used to add extra complexity before using a one-way data transformation algorithm?",
+      opts: ["Data masking", "Steganography", "Salting"],
+      ans: 2,
+      explain: "Salting"
+    }
+  ];
+  var quizIdx = 0;
+  var quizScore = 0;
+  var quizAttempted = 0;
+  var quizAnsweredCurrent = false;
+
+  var chatQuestionEl = document.getElementById("chatQuestion");
+  var chatOptsEl = document.getElementById("chatOpts");
+  var chatResultEl = document.getElementById("chatResult");
+  var nextQuizBtn = document.getElementById("nextQuizBtn");
+
+  function renderQuizQuestion() {
+    var item = quizQuestions[quizIdx];
+    quizAnsweredCurrent = false;
+    chatQuestionEl.textContent = item.q;
+    chatOptsEl.innerHTML = "";
+    item.opts.forEach(function (optText, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = optText;
+      btn.addEventListener("click", function () {
+        if (quizAnsweredCurrent) return;
+        quizAnsweredCurrent = true;
+        quizAttempted++;
+        var isRight = i === item.ans;
+        if (isRight) quizScore++;
+        var allBtns = chatOptsEl.querySelectorAll("button");
+        for (var k = 0; k < allBtns.length; k++) {
+          if (k === item.ans) allBtns[k].classList.add("right");
+          else if (k === i) allBtns[k].classList.add("wrong");
+        }
+        chatResultEl.textContent = (isRight ? "Correct. This is " + item.explain + "." : "Not correct. The answer is " + item.explain + ".") + " Score: " + quizScore + " / " + quizAttempted;
+        logPacket("SEC+ QUIZ", (isRight ? "PASS" : "MISS") + " (" + item.explain + ") · Score " + quizScore + "/" + quizAttempted);
+      });
+      chatOptsEl.appendChild(btn);
+    });
+  }
+
+  nextQuizBtn.addEventListener("click", function () {
+    quizIdx = (quizIdx + 1) % quizQuestions.length;
+    renderQuizQuestion();
+    logPacket("SEC+ QUIZ", "Loaded sample question #" + (quizIdx + 1));
+  });
+  renderQuizQuestion();
+
+  /* =========================================================================
+     6. LAB 02: MIPS TEMPERATURE SENSOR & REGISTER LAB
+     ========================================================================= */
+  var readingsC = [22, 24, 25, 35, 26, 18, 27, 25, 34, 24, 19, 33];
+  var currentUnit = "c";
   var unitC = document.getElementById("unitC");
   var unitF = document.getElementById("unitF");
-  var tempVals = document.querySelectorAll(".stat b[data-c]");
+  var tempVals = document.querySelectorAll(".stat-tile b[data-c]");
+  var mipsBars = document.getElementById("mipsBars");
+  var mipsSelectedInfo = document.getElementById("mipsSelectedInfo");
+  var runMipsScan = document.getElementById("runMipsScan");
+  var regIdx = document.getElementById("regIdx");
+  var regSum = document.getElementById("regSum");
+  var regMin = document.getElementById("regMin");
+  var regMax = document.getElementById("regMax");
+  var regAnom = document.getElementById("regAnom");
+  var mipsScanning = false;
+
+  function fmtTemp(cVal) {
+    if (currentUnit === "c") return cVal + "\u00B0C";
+    return (cVal * 9 / 5 + 32).toFixed(1).replace(/\.0$/, "") + "\u00B0F";
+  }
+
+  function isAnomaly(cVal) {
+    return cVal > 32;
+  }
+
+  function renderMipsBars() {
+    mipsBars.innerHTML = "";
+    readingsC.forEach(function (val, idx) {
+      var col = document.createElement("div");
+      col.className = "mips-bar-col";
+      col.setAttribute("data-idx", idx);
+      var bar = document.createElement("div");
+      bar.className = "mips-bar" + (isAnomaly(val) ? " anom" : "");
+      bar.style.height = Math.round((val / 38) * 100) + "%";
+      var lbl = document.createElement("span");
+      lbl.className = "mips-bar-lbl";
+      lbl.textContent = idx + 1;
+      col.appendChild(bar);
+      col.appendChild(lbl);
+
+      function showReading() {
+        var cols = mipsBars.querySelectorAll(".mips-bar-col");
+        for (var k = 0; k < cols.length; k++) cols[k].classList.remove("active");
+        col.classList.add("active");
+        mipsSelectedInfo.innerHTML = "Sensor #" + (idx + 1) + ": <b>" + fmtTemp(val) + "</b> &middot; Status: <b>" + (isAnomaly(val) ? "ANOMALY" : "NORMAL") + "</b>";
+      }
+      col.addEventListener("mouseenter", showReading);
+      col.addEventListener("click", showReading);
+      mipsBars.appendChild(col);
+    });
+  }
+
   function setUnit(unit) {
+    currentUnit = unit;
     unitC.setAttribute("aria-pressed", unit === "c" ? "true" : "false");
     unitF.setAttribute("aria-pressed", unit === "f" ? "true" : "false");
     for (var i = 0; i < tempVals.length; i++) {
       tempVals[i].textContent = tempVals[i].getAttribute("data-" + unit);
     }
+    logPacket("MIPS", "Converted sensor output to \u00B0" + unit.toUpperCase());
   }
   unitC.addEventListener("click", function () { setUnit("c"); });
   unitF.addEventListener("click", function () { setUnit("f"); });
 
-  /* ---- Logic gate demo ---- */
+  runMipsScan.addEventListener("click", function () {
+    if (mipsScanning) return;
+    mipsScanning = true;
+    runMipsScan.disabled = true;
+    var i = 0, sum = 0, min = 999, max = -999, anom = 0;
+    logPacket("MIPS", "Executing 12-reading sensor loop...");
+
+    function step() {
+      var val = readingsC[i];
+      sum += val;
+      if (val < min) min = val;
+      if (val > max) max = val;
+      if (isAnomaly(val)) anom++;
+
+      var cols = mipsBars.querySelectorAll(".mips-bar-col");
+      for (var k = 0; k < cols.length; k++) cols[k].classList.toggle("active", k === i);
+      mipsSelectedInfo.innerHTML = "Scanning #" + (i + 1) + ": <b>" + fmtTemp(val) + "</b> (" + (isAnomaly(val) ? "ANOMALY" : "NORMAL") + ")";
+
+      regIdx.textContent = i + 1;
+      regSum.textContent = sum;
+      regMin.textContent = fmtTemp(min);
+      regMax.textContent = fmtTemp(max);
+      regAnom.textContent = anom;
+
+      i++;
+      if (i < readingsC.length) {
+        setTimeout(step, reducedMotion ? 40 : 180);
+      } else {
+        mipsScanning = false;
+        runMipsScan.disabled = false;
+        logPacket("MIPS", "Scan complete · Avg " + fmtTemp(26) + " · 3 anomalies");
+      }
+    }
+    step();
+  });
+  renderMipsBars();
+
+  /* =========================================================================
+     7. LAB 03: RETAIL STORE DATABASE ER EXPLORER
+     ========================================================================= */
+  var erTables = [
+    {
+      id: "customers",
+      cols: [{ k: "PK", n: "customer_id" }, { k: "", n: "full_name" }, { k: "", n: "email" }],
+      rel: ["orders"],
+      desc: "customers.customer_id (1) ──→ (N) orders.customer_id"
+    },
+    {
+      id: "orders",
+      cols: [{ k: "PK", n: "order_id" }, { k: "FK", n: "customer_id" }, { k: "", n: "order_date" }],
+      rel: ["customers", "order_details", "payments"],
+      desc: "orders links customers (N:1), order_details (1:N), and payments (1:N)"
+    },
+    {
+      id: "order_details",
+      cols: [{ k: "PK", n: "detail_id" }, { k: "FK", n: "order_id" }, { k: "FK", n: "product_id" }],
+      rel: ["orders", "products"],
+      desc: "order_details resolves M:N between orders and products (3NF)"
+    },
+    {
+      id: "products",
+      cols: [{ k: "PK", n: "product_id" }, { k: "FK", n: "supplier_id" }, { k: "", n: "unit_price" }],
+      rel: ["order_details", "suppliers"],
+      desc: "suppliers.supplier_id (1) ──→ (N) products.supplier_id"
+    },
+    {
+      id: "suppliers",
+      cols: [{ k: "PK", n: "supplier_id" }, { k: "", n: "company_name" }, { k: "", n: "phone" }],
+      rel: ["products"],
+      desc: "suppliers.supplier_id (1) ──→ (N) products.supplier_id"
+    },
+    {
+      id: "payments",
+      cols: [{ k: "PK", n: "payment_id" }, { k: "FK", n: "order_id" }, { k: "", n: "amount" }],
+      rel: ["orders"],
+      desc: "orders.order_id (1) ──→ (N) payments.order_id"
+    }
+  ];
+
+  var erGrid = document.getElementById("erGrid");
+  var erStatus = document.getElementById("erStatus");
+
+  erTables.forEach(function (tbl) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "er-table";
+    btn.setAttribute("data-table", tbl.id);
+    var colsHtml = tbl.cols.map(function (c) {
+      var badge = c.k ? '<span class="key-tag ' + (c.k === "PK" ? "key-pk" : "key-fk") + '">' + c.k + '</span>' : "";
+      return "<li>" + badge + "<span>" + c.n + "</span></li>";
+    }).join("");
+    btn.innerHTML = '<div class="er-name">' + tbl.id + '</div><ul class="er-cols">' + colsHtml + "</ul>";
+
+    btn.addEventListener("click", function () {
+      var all = erGrid.querySelectorAll(".er-table");
+      for (var i = 0; i < all.length; i++) {
+        var tid = all[i].getAttribute("data-table");
+        all[i].classList.toggle("selected", tid === tbl.id);
+        all[i].classList.toggle("related", tbl.rel.indexOf(tid) !== -1);
+      }
+      erStatus.textContent = tbl.desc;
+      logPacket("SQL/ER", "Inspected table '" + tbl.id + "' -> " + tbl.rel.join(", "));
+    });
+    erGrid.appendChild(btn);
+  });
+
+  /* =========================================================================
+     8. LAB 04: DIGITAL LOGIC CIRCUIT & LIVE TRUTH TABLE
+     ========================================================================= */
   var swA = document.getElementById("switchA");
   var swB = document.getElementById("switchB");
   var valA = document.getElementById("valA");
@@ -696,52 +2716,344 @@
   var gateOr = document.getElementById("gateOr");
   var led = document.getElementById("led");
   var formula = document.getElementById("gateFormula");
-  var gate = "AND";
+  var wireA = document.getElementById("wireA");
+  var wireB = document.getElementById("wireB");
+  var wireOut = document.getElementById("wireOut");
+  var gateShape = document.getElementById("gateShape");
+  var gateSvgLabel = document.getElementById("gateSvgLabel");
+  var svgLed = document.getElementById("svgLed");
+  var ttHead = document.getElementById("ttHead");
+  var truthBody = document.getElementById("truthBody");
+  var gateType = "AND";
 
-  function pressed(btn) { return btn.getAttribute("aria-pressed") === "true"; }
+  function isPressed(btn) { return btn.getAttribute("aria-pressed") === "true"; }
 
   function updateGate() {
-    var a = pressed(swA) ? 1 : 0;
-    var b = pressed(swB) ? 1 : 0;
-    var out = gate === "AND" ? (a && b ? 1 : 0) : (a || b ? 1 : 0);
+    var a = isPressed(swA) ? 1 : 0;
+    var b = isPressed(swB) ? 1 : 0;
+    var out = gateType === "AND" ? (a && b ? 1 : 0) : (a || b ? 1 : 0);
+
     valA.textContent = a;
     valB.textContent = b;
     led.classList.toggle("on", out === 1);
-    formula.innerHTML = "A " + gate + " B = <b>" + out + "</b> &middot; light " + (out ? "ON" : "OFF");
+    wireA.classList.toggle("on", a === 1);
+    wireB.classList.toggle("on", b === 1);
+    wireOut.classList.toggle("on", out === 1);
+    svgLed.setAttribute("fill", out === 1 ? "var(--accent)" : "var(--line-strong)");
+    gateSvgLabel.textContent = gateType;
+    gateShape.setAttribute(
+      "d",
+      gateType === "AND"
+        ? "M 130 18 L 172 18 A 37 37 0 0 1 172 92 L 130 92 Z"
+        : "M 126 18 Q 146 55 126 92 L 166 92 Q 204 92 220 55 Q 204 18 166 18 Z"
+    );
+    formula.innerHTML = "A " + gateType + " B = <b>" + out + "</b> &middot; light " + (out ? "ON" : "OFF");
+    ttHead.textContent = "A " + gateType + " B";
+
+    var combos = [[0, 0], [0, 1], [1, 0], [1, 1]];
+    truthBody.innerHTML = combos.map(function (pair) {
+      var res = gateType === "AND" ? (pair[0] && pair[1] ? 1 : 0) : (pair[0] || pair[1] ? 1 : 0);
+      var active = pair[0] === a && pair[1] === b;
+      return '<tr class="' + (active ? "active-row" : "") + '"><td>' + pair[0] + "</td><td>" + pair[1] + "</td><td>" + res + "</td></tr>";
+    }).join("");
   }
-  function flip(btn) {
-    btn.setAttribute("aria-pressed", pressed(btn) ? "false" : "true");
+
+  swA.addEventListener("click", function () {
+    swA.setAttribute("aria-pressed", isPressed(swA) ? "false" : "true");
     updateGate();
-  }
-  swA.addEventListener("click", function () { flip(swA); });
-  swB.addEventListener("click", function () { flip(swB); });
+    logPacket("LOGIC", "Toggled Switch A -> " + valA.textContent);
+  });
+  swB.addEventListener("click", function () {
+    swB.setAttribute("aria-pressed", isPressed(swB) ? "false" : "true");
+    updateGate();
+    logPacket("LOGIC", "Toggled Switch B -> " + valB.textContent);
+  });
   gateAnd.addEventListener("click", function () {
-    gate = "AND";
+    gateType = "AND";
     gateAnd.setAttribute("aria-pressed", "true");
     gateOr.setAttribute("aria-pressed", "false");
     updateGate();
+    logPacket("LOGIC", "Selected AND gate");
   });
   gateOr.addEventListener("click", function () {
-    gate = "OR";
+    gateType = "OR";
     gateOr.setAttribute("aria-pressed", "true");
     gateAnd.setAttribute("aria-pressed", "false");
     updateGate();
+    logPacket("LOGIC", "Selected OR gate");
   });
   updateGate();
 
-  /* ---- Chatbot demo question ---- */
-  var chatOpts = document.querySelectorAll("#chatOpts button");
-  var chatResult = document.getElementById("chatResult");
-  for (var c = 0; c < chatOpts.length; c++) {
-    chatOpts[c].addEventListener("click", function () {
-      var right = this.getAttribute("data-right") === "true";
-      for (var k = 0; k < chatOpts.length; k++) {
-        chatOpts[k].classList.toggle("right", chatOpts[k].getAttribute("data-right") === "true");
-        chatOpts[k].classList.toggle("wrong", chatOpts[k] !== this && chatOpts[k].getAttribute("data-right") !== "true");
+  /* =========================================================================
+     9. LAB 05: MINI BROWSER PAGE-FLOW EXPLORER
+     ========================================================================= */
+  var sitePages = [
+    { id: "home", file: "index.html", title: "Step 1: Home", desc: "Introduces video game addiction awareness and guides visitors through the site navigation." },
+    { id: "causes", file: "causes.html", title: "Step 2: Causes", desc: "Explains common triggers and habits that lead to excessive gaming." },
+    { id: "effects", file: "effects.html", title: "Step 3: Effects", desc: "Covers sleep, academic, and social impacts with supporting images." },
+    { id: "prevention", file: "prevention.html", title: "Step 4: Prevention", desc: "Shares practical time limits and healthy daily routines." },
+    { id: "solutions", file: "solutions.html", title: "Step 5: Solutions", desc: "Highlights actionable steps and support resources for balance." }
+  ];
+  var browserTabs = document.getElementById("browserTabs");
+  var browserUrl = document.getElementById("browserUrl");
+  var browserView = document.getElementById("browserView");
+
+  function selectPage(idx) {
+    var pg = sitePages[idx];
+    browserUrl.textContent = "netbeans://awareness-site/" + pg.file;
+    browserView.innerHTML = "<strong>" + pg.title + "</strong> &mdash; " + pg.desc;
+    var btns = browserTabs.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("active", i === idx);
+  }
+  sitePages.forEach(function (pg, idx) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = pg.id;
+    b.addEventListener("click", function () {
+      selectPage(idx);
+      logPacket("HTTP", "GET /" + pg.file + " -> 200 OK");
+    });
+    browserTabs.appendChild(b);
+  });
+  selectPage(0);
+
+  /* =========================================================================
+     10. SKILLS FILTER PILLS
+     ========================================================================= */
+  var filterBtns = document.querySelectorAll("#skillFilters button");
+  var allSkillChips = document.querySelectorAll("#techChips li, #persChips li");
+
+  for (var f = 0; f < filterBtns.length; f++) {
+    filterBtns[f].addEventListener("click", function () {
+      var cat = this.getAttribute("data-filter");
+      for (var j = 0; j < filterBtns.length; j++) filterBtns[j].classList.remove("active");
+      this.classList.add("active");
+
+      for (var k = 0; k < allSkillChips.length; k++) {
+        var c = allSkillChips[k].getAttribute("data-cat");
+        if (cat === "all") {
+          allSkillChips[k].classList.remove("dim", "hi");
+        } else {
+          allSkillChips[k].classList.toggle("hi", c === cat);
+          allSkillChips[k].classList.toggle("dim", c !== cat);
+        }
       }
-      chatResult.textContent = right
-        ? "Correct. This is phishing. Score: 1 / 1"
-        : "Not correct. The answer is phishing. Score: 0 / 1";
+      logPacket("SKILLS", "Filtered skills view: " + cat.toUpperCase());
+    });
+  }
+
+  /* =========================================================================
+     11. COPY EMAIL BUTTON (document.execCommand fallback for iFrame safety)
+     ========================================================================= */
+  var copyEmailBtn = document.getElementById("copyEmailBtn");
+  copyEmailBtn.addEventListener("click", function () {
+    var email = "abdou.bennaddam@gmail.com";
+    var temp = document.createElement("textarea");
+    temp.value = email;
+    temp.style.position = "fixed";
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(temp);
+    copyEmailBtn.textContent = "Copied!";
+    logPacket("CLIPBOARD", "Copied " + email);
+    setTimeout(function () { copyEmailBtn.textContent = "Copy email"; }, 1800);
+  });
+
+  /* =========================================================================
+     12. INTERACTIVE CLI TERMINAL MODE
+     ========================================================================= */
+  var cliOverlay = document.getElementById("cliOverlay");
+  var cliOutput = document.getElementById("cliOutput");
+  var cliInput = document.getElementById("cliInput");
+  var openCliBtn = document.getElementById("openCliBtn");
+  var contactCliBtn = document.getElementById("contactCliBtn");
+  var closeCliBtn = document.getElementById("closeCliBtn");
+  var cliChips = document.querySelectorAll("#cliChips button");
+  var cmdHistory = [];
+  var histPos = 0;
+
+  function appendCli(html, cls) {
+    var div = document.createElement("div");
+    div.className = "cli-line" + (cls ? " " + cls : "");
+    div.innerHTML = html;
+    cliOutput.appendChild(div);
+    cliOutput.scrollTop = cliOutput.scrollHeight;
+  }
+
+  function openCli() {
+    cliOverlay.classList.add("open");
+    if (!cliOutput.innerHTML.trim()) {
+      appendCli("Welcome to ABDO-NET Interactive Shell. Type <span class='cli-accent'>help</span> or click a command chip above.", "");
+    }
+    setTimeout(function () { cliInput.focus(); }, 50);
+    logPacket("SSH", "Opened interactive CLI Terminal Mode");
+  }
+
+  function closeCli() {
+    cliOverlay.classList.remove("open");
+  }
+
+  openCliBtn.addEventListener("click", openCli);
+  contactCliBtn.addEventListener("click", openCli);
+  closeCliBtn.addEventListener("click", closeCli);
+  cliOverlay.addEventListener("click", function (e) {
+    if (e.target === cliOverlay) closeCli();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && cliOverlay.classList.contains("open")) {
+      closeCli();
+    } else if (e.key === "`" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+      e.preventDefault();
+      if (cliOverlay.classList.contains("open")) closeCli();
+      else openCli();
+    }
+  });
+
+  function runCliCommand(raw) {
+    var cmd = raw.trim();
+    if (!cmd) return;
+    cmdHistory.push(cmd);
+    histPos = cmdHistory.length;
+    appendCli("abdo@johnjay:~$ " + cmd.replace(/</g, "&lt;"), "cli-cmd");
+    logPacket("CLI", "Executed '" + cmd + "'");
+
+    var lower = cmd.toLowerCase();
+
+    if (lower === "clear") {
+      cliOutput.innerHTML = "";
+      return;
+    }
+    if (lower === "help") {
+      appendCli(
+        "Available commands:\n" +
+        "  whoami            - Student profile & internship status\n" +
+        "  ls projects       - List all 5 portfolio projects\n" +
+        "  cat about.txt     - Read About Me\n" +
+        "  cat goal.txt      - Read My Goal\n" +
+        "  cat skills.txt    - List Technical, Personal & Languages\n" +
+        "  traceroute goal   - Animated career path trace\n" +
+        "  ping contact      - Contact & GitHub reachability\n" +
+        "  quiz              - Interactive Security+ question\n" +
+        "  open &lt;section&gt;    - Jump to about, projects, experience, education, skills, goal, contact\n" +
+        "  clear             - Clear terminal output"
+      );
+      return;
+    }
+    if (lower === "whoami") {
+      appendCli("Abdelaziz Amine Bennaddam\nComputer Science & Information Security @ John Jay College\nLocation: Astoria, New York\nStatus: Looking for a CS internship · networks and security", "cli-accent");
+      return;
+    }
+    if (lower === "ls" || lower === "ls projects") {
+      appendCli(
+        "LAB 01  Security+ Practice Chatbot            [security · HTML · JavaScript]\n" +
+        "LAB 02  MIPS Temperature Sensor Program       [computer architecture · MIPS assembly]\n" +
+        "LAB 03  Retail Store Database Design          [database design · ER diagram · normalization]\n" +
+        "LAB 04  How Computers Think with Logic        [Boolean algebra & digital logic]\n" +
+        "LAB 05  Video Game Addiction Awareness Site   [web project · HTML · NetBeans]"
+      );
+      return;
+    }
+    if (lower === "cat about.txt") {
+      appendCli("I am a student at John Jay College. My major is Computer Science and Information Security. I want to become a networking engineer, so I am looking for a CS internship in networks or security. I like programming. I also like fixing problems one step at a time and learning how computers work.\n\nI also did an IT assistant internship. There, I helped set up computers, fix small problems, and check network connections. I worked in recruitment and customer service too. Those jobs taught me how to talk with people, manage my time, and stay calm when work is busy. I try to work the same way in class. I am patient, I check my work, and I finish what I start.");
+      return;
+    }
+    if (lower === "cat goal.txt") {
+      appendCli("student -> CS internship -> networking engineer\n\nI want to become a networking engineer. I am looking for a CS internship or an entry-level job in computer networks and security. I want to use what I learned in programming and problem solving. I also want to learn from people who already work in this field. My major is computer science and information security, so I care about networks that work well and are safe. I work hard. If I do not understand something, I ask questions. I also finish what I start.");
+      return;
+    }
+    if (lower === "cat skills.txt") {
+      appendCli(
+        "Technical:\n  TCP/IP, Computer networks, Basic network troubleshooting, Windows and driver setup,\n  Printer setup and connectivity, Documentation and tickets, C++, Python, Algorithms,\n  Computer architecture, Information security basics, MIPS assembly, HTML / JavaScript, Microsoft Office\n\n" +
+        "Personal:\n  Communication, Teamwork, Customer service, Patience, Working under pressure\n\n" +
+        "Languages: English, French, and Arabic."
+      );
+      return;
+    }
+    if (lower === "traceroute goal") {
+      var hops = [
+        "1  guttman-cc.edu            [Associate Degree in IT]         2ms",
+        "2  johnjay.cuny.edu          [CS & Info Security]             5ms",
+        "3  it-assistant-intern.local [82 PCs · 72 issues]             9ms",
+        "4  cs-internship.target      [Seeking Role]                  12ms",
+        "5  networking-engineer.career [Goal]                         14ms"
+      ];
+      appendCli("traceroute to networking-engineer.career, 5 hops max:", "cli-accent");
+      hops.forEach(function (h, idx) {
+        setTimeout(function () { appendCli("  " + h); }, reducedMotion ? 20 : (idx + 1) * 260);
+      });
+      return;
+    }
+    if (lower === "ping contact") {
+      appendCli("PING abdou.bennaddam@gmail.com (Astoria, New York):");
+      setTimeout(function () { appendCli("64 bytes from mail: email=abdou.bennaddam@gmail.com time=4.1ms"); }, 180);
+      setTimeout(function () { appendCli("64 bytes from git:  url=github.com/aaBennaddam time=5.3ms"); }, 380);
+      setTimeout(function () { appendCli("64 bytes from nyc:  Astoria, New York — 0% packet loss", "cli-accent"); }, 580);
+      return;
+    }
+    if (lower === "quiz") {
+      var qItem = quizQuestions[Math.floor(Math.random() * quizQuestions.length)];
+      var wrap = document.createElement("div");
+      wrap.className = "cli-line";
+      wrap.innerHTML = "<span class='cli-accent'>[SY0-701]</span> " + qItem.q;
+      var btnRow = document.createElement("div");
+      btnRow.className = "cli-quiz-btns";
+      qItem.opts.forEach(function (opt, idx) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = opt;
+        b.addEventListener("click", function () {
+          appendCli(idx === qItem.ans ? "✓ Correct! Answer: " + qItem.explain : "✗ Incorrect. Correct answer: " + qItem.explain, idx === qItem.ans ? "cli-cmd" : "cli-warn");
+        });
+        btnRow.appendChild(b);
+      });
+      wrap.appendChild(btnRow);
+      cliOutput.appendChild(wrap);
+      cliOutput.scrollTop = cliOutput.scrollHeight;
+      return;
+    }
+    if (lower.indexOf("open ") === 0) {
+      var target = lower.slice(5).trim();
+      var el = document.getElementById(target);
+      if (el) {
+        closeCli();
+        el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+        logPacket("ROUTE", "CLI jumped to #" + target);
+      } else {
+        appendCli("Unknown section '" + target + "'. Try: about, projects, experience, education, skills, goal, contact", "cli-warn");
+      }
+      return;
+    }
+    appendCli("Command not found: " + cmd + ". Type 'help' to see available commands.", "cli-warn");
+  }
+
+  cliInput.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      runCliCommand(cliInput.value);
+      cliInput.value = "";
+    } else if (e.key === "ArrowUp") {
+      if (histPos > 0) {
+        histPos--;
+        cliInput.value = cmdHistory[histPos] || "";
+      }
+      e.preventDefault();
+    } else if (e.key === "ArrowDown") {
+      if (histPos < cmdHistory.length - 1) {
+        histPos++;
+        cliInput.value = cmdHistory[histPos] || "";
+      } else {
+        histPos = cmdHistory.length;
+        cliInput.value = "";
+      }
+      e.preventDefault();
+    }
+  });
+
+  for (var ch = 0; ch < cliChips.length; ch++) {
+    cliChips[ch].addEventListener("click", function () {
+      runCliCommand(this.getAttribute("data-cmd"));
     });
   }
 })();
