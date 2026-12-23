@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Abdelaziz Bennaddam — Portfolio</title>
+<meta name="description" content="Portfolio of Abdelaziz Bennaddam, Computer Science and Information Security student at John Jay College and an aspiring networking engineer looking for CS internship opportunities in computer networks and security.">
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#1b2733;
+    --muted:#5a6673;
+    --line:#dde3e8;
+    --navy:#0d2b45;
+    --navy-2:#123a5c;
+    --accent:#0b7285;
+    --accent-bright:#2ec4d6;
+    --accent-soft:#e8f4f6;
+    --panel:#f6f8fa;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:"Avenir Next","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10161d;
+      --ink:#e8edf2;
+      --muted:#a7b2be;
+      --line:#2a343f;
+      --accent:#5fd3e3;
+      --accent-soft:#16303a;
+      --panel:#161e27;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:var(--accent)}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+
+  /* ---------- Header: the network ---------- */
+  header{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(160deg,var(--navy-2),var(--navy) 62%);
+    color:#f2f7fb;
+  }
+  .net-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+  .net-bg line{stroke:rgba(140,200,225,.28);stroke-width:1}
+  .net-bg circle{fill:rgba(160,215,235,.75)}
+  .net-bg .pulse{fill:var(--accent-bright);animation:nodePulse 3.2s ease-in-out infinite}
+  @keyframes nodePulse{0%,100%{opacity:.35}50%{opacity:1}}
+  header .wrap{position:relative;padding-top:52px;padding-bottom:34px}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:.82rem;letter-spacing:.02em;
+    border:1px solid rgba(160,215,235,.45);border-radius:999px;
+    padding:5px 13px;margin:0 0 20px;color:#cfe9f4;
+    background:rgba(255,255,255,.06);
+  }
+  .status .dot-live{
+    width:8px;height:8px;border-radius:50%;background:var(--accent-bright);
+    animation:nodePulse 2.2s ease-in-out infinite;flex:none;
+  }
+  .name{
+    font-size:clamp(2.15rem,6.5vw,3.15rem);
+    line-height:1.08;font-weight:800;letter-spacing:-.02em;
+    margin:0 0 12px;
+  }
+  .name .cursor{
+    display:inline-block;width:.52em;height:.92em;margin-left:.12em;
+    background:var(--accent-bright);vertical-align:-.08em;
+    animation:blink 1.15s steps(1) infinite;
+  }
+  @keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+  .role{font-size:1.13rem;margin:0 0 4px;color:#e6f0f7;max-width:38em}
+  .role strong{color:#fff}
+  .role .hl{color:var(--accent-bright);font-weight:700}
+  .meta{color:#a9c4d6;margin:16px 0 0;font-size:.97rem}
+  .meta a{color:#d7ecf6;text-decoration:none;border-bottom:1px dotted rgba(215,236,246,.55)}
+  .meta a:hover{color:#fff;border-bottom-style:solid}
+  .meta .sep{margin:0 .5em;color:rgba(169,196,214,.5)}
+  nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:26px}
+  nav a{
+    display:inline-flex;align-items:center;min-height:38px;
+    padding:6px 14px;border-radius:999px;text-decoration:none;
+    color:#e6f0f7;font-size:.93rem;font-weight:600;
+    border:1px solid rgba(160,215,235,.4);background:rgba(255,255,255,.05);
+    transition:background .15s ease,border-color .15s ease;
+  }
+  nav a:hover{background:rgba(46,196,214,.18);border-color:var(--accent-bright);color:#fff}
+
+  /* Packet journey */
+  .packet{
+    margin-top:34px;padding:18px 18px 14px;
+    border:1px solid rgba(160,215,235,.32);border-radius:14px;
+    background:rgba(6,24,40,.42);
+  }
+  .packet-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:16px}
+  .packet-top p{margin:0;font-size:.97rem;color:#d7ecf6;flex:1 1 220px}
+  .packet-top p b{color:#fff}
+  .send-btn{
+    font-family:var(--mono);font-size:.9rem;font-weight:700;
+    background:var(--accent-bright);color:#06222b;border:0;border-radius:8px;
+    min-height:42px;padding:9px 18px;cursor:pointer;flex:none;
+  }
+  .send-btn:hover{filter:brightness(1.08)}
+  .send-btn:disabled{opacity:.55;cursor:default;filter:none}
+  .route{position:relative;margin:6px 24px 4px}
+  .route-track{
+    position:absolute;left:0;right:0;top:9px;height:2px;
+    background:rgba(160,215,235,.3);border-radius:2px;
+  }
+  .route-fill{
+    position:absolute;left:0;top:9px;height:2px;width:0;
+    background:var(--accent-bright);border-radius:2px;
+    transition:width .55s ease;
+  }
+  .route-nodes{
+    position:relative;display:flex;justify-content:space-between;
+    list-style:none;margin:0;padding:0;
+  }
+  .route-nodes li{
+    display:flex;flex-direction:column;align-items:center;gap:7px;
+    width:64px;margin:0 -8px;text-align:center;
+    font-family:var(--mono);font-size:.74rem;color:#a9c4d6;
+  }
+  .route-nodes .node{
+    width:20px;height:20px;border-radius:50%;flex:none;
+    border:2px solid rgba(160,215,235,.65);background:var(--navy);
+    transition:background .25s ease,border-color .25s ease,transform .25s ease;
+  }
+  .route-nodes li.lit{color:#fff}
+  .route-nodes li.lit .node{
+    background:var(--accent-bright);border-color:var(--accent-bright);
+    transform:scale(1.18);
+  }
+  .packet-log{
+    font-family:var(--mono);font-size:.86rem;color:#9fd8e6;
+    margin:12px 2px 2px;min-height:1.5em;
+  }
+
+  /* ---------- Sections ---------- */
+  section{padding:36px 0 8px}
+  h2{
+    display:flex;align-items:center;gap:12px;
+    font-size:1.42rem;margin:0 0 16px;font-weight:800;letter-spacing:-.01em;
+  }
+  h2::before{
+    content:"";width:11px;height:11px;border-radius:50%;flex:none;
+    background:var(--bg);border:3px solid var(--accent);
+  }
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  p{margin:0 0 14px}
+  .lede{font-size:1.07rem}
+  ul{margin:8px 0 16px;padding-left:22px}
+  li{margin:5px 0}
+
+  /* Projects */
+  .project{padding:6px 0 10px}
+  .project + .project{border-top:1px solid var(--line);margin-top:14px;padding-top:24px}
+  .project h3{margin:0 0 4px;font-size:1.16rem;line-height:1.35}
+  .project .kind{
+    font-family:var(--mono);color:var(--accent);
+    font-size:.85rem;margin:0 0 10px;
+  }
+  .unit-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:4px 0 2px}
+  .unit-toggle button{
+    font-family:var(--mono);font-size:.88rem;font-weight:700;
+    background:var(--panel);color:var(--muted);border:0;cursor:pointer;
+    min-height:36px;padding:6px 16px;
+  }
+  .unit-toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){
+    .unit-toggle button[aria-pressed="true"]{background:var(--accent-bright);color:#06222b}
+  }
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 18px}
+  .stat{background:var(--accent-soft);border-radius:12px;padding:14px 10px;text-align:center}
+  .stat b{
+    display:block;font-family:var(--mono);
+    font-size:1.42rem;line-height:1.15;color:var(--navy);
+  }
+  @media (prefers-color-scheme: dark){ .stat b{color:#bfe9f2} }
+  .stat span{font-size:.82rem;color:var(--muted);line-height:1.3;display:block;margin-top:4px}
+
+  /* Logic gate demo */
+  .gate-demo{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:20px;margin:16px 0 8px;
+  }
+  .gate-demo .try{font-weight:700;margin:0 0 4px}
+  .gate-demo .hint{color:var(--muted);font-size:.95rem;margin:0 0 16px}
+  .gate-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+  .switches{display:flex;gap:18px}
+  .switch-unit{display:flex;flex-direction:column;align-items:center;gap:7px}
+  .switch-unit .lbl{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+  .switch-btn{
+    width:58px;height:32px;border-radius:999px;cursor:pointer;position:relative;
+    border:2px solid var(--line);background:var(--bg);padding:0;
+    transition:background .2s ease,border-color .2s ease;
+  }
+  .switch-btn::after{
+    content:"";position:absolute;top:3px;left:4px;width:22px;height:22px;
+    border-radius:50%;background:var(--muted);
+    transition:left .2s ease,background .2s ease;
+  }
+  .switch-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+  .switch-btn[aria-pressed="true"]::after{left:28px;background:var(--accent)}
+  .gate-pick{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .gate-pick button{
+    font-family:var(--mono);font-size:.88rem;font-weight:700;cursor:pointer;
+    background:var(--bg);color:var(--muted);border:0;min-height:38px;padding:7px 18px;
+  }
+  .gate-pick button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){
+    .gate-pick button[aria-pressed="true"]{background:var(--accent-bright);color:#06222b}
+  }
+  .gate-out{display:flex;align-items:center;gap:12px;margin-left:auto}
+  .led{
+    width:34px;height:34px;border-radius:50%;flex:none;
+    border:2px solid var(--line);background:var(--bg);
+    transition:background .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .led.on{
+    background:var(--accent-bright);border-color:var(--accent);
+    box-shadow:0 0 0 6px var(--accent-soft);
+  }
+  .gate-formula{font-family:var(--mono);font-size:.95rem;margin:0}
+  .gate-formula b{color:var(--accent)}
+
+  /* Experience / education: node timeline */
+  .timeline{position:relative;margin-left:5px;padding-left:26px}
+  .timeline::before{
+    content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;
+    background:var(--line);border-radius:2px;
+  }
+  .entry{position:relative;padding:10px 0 14px}
+  .entry::before{
+    content:"";position:absolute;left:-32px;top:20px;
+    width:10px;height:10px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--accent);
+  }
+  .entry h3{margin:0 0 3px;font-size:1.08rem}
+  .entry .where{color:var(--muted);margin:0 0 8px;font-size:.96rem}
+  .entry p:last-child{margin-bottom:0}
+
+  /* Skills */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+  .skills h3{font-size:1rem;margin:4px 0 10px;color:var(--accent)}
+  .chips{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .chips li{
+    margin:0;padding:6px 13px;border-radius:999px;font-size:.93rem;
+    border:1px solid var(--line);background:var(--panel);
+  }
+  .chips li.mono{font-family:var(--mono);font-size:.86rem}
+
+  /* Goal / contact */
+  .goal{
+    background:var(--navy);color:#e6f0f7;border-radius:16px;
+    padding:26px 26px 12px;margin-top:6px;position:relative;overflow:hidden;
+  }
+  .goal h2{color:#fff}
+  .goal h2::before{background:transparent;border-color:var(--accent-bright)}
+  .goal h2::after{background:rgba(160,215,235,.35)}
+  .goal .route-line{
+    font-family:var(--mono);font-size:.88rem;color:var(--accent-bright);
+    margin:0 0 12px;
+  }
+  .contact{padding:32px 0 56px}
+  .email-btn{
+    display:inline-flex;align-items:center;min-height:48px;
+    background:var(--navy);color:#fff;text-decoration:none;
+    padding:11px 22px;border-radius:9px;font-weight:700;margin-top:6px;
+  }
+  .email-btn:hover{background:var(--navy-2)}
+  @media (prefers-color-scheme: dark){
+    .email-btn{background:var(--accent-bright);color:#06222b}
+    .email-btn:hover{background:var(--accent-bright);filter:brightness(1.08)}
+  }
+  footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:.92rem}
+  footer p{margin:0}
+  footer .mono{font-family:var(--mono);font-size:.84rem}
+
+  @media (max-width:560px){
+    header .wrap{padding-top:38px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .skills{grid-template-columns:1fr}
+    body{font-size:16.5px}
+    .gate-out{margin-left:0}
+    .route{margin-left:20px;margin-right:20px}
+    .route-nodes li{width:56px;font-size:.68rem}
+  }
+  @media print{
+    nav,.email-btn,.packet,.unit-toggle,.gate-demo .gate-row{display:none}
+    body{font-size:12pt}
+    header{background:#fff;color:#000}
+    .role,.meta{color:#333}
+    .role strong{color:#000}
+    .goal{background:#fff;color:#000;border:1px solid #999}
+    .goal h2{color:#000}
+    section{padding-top:20px}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="net-bg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <line x1="90" y1="80" x2="300" y2="170"/><line x1="300" y1="170" x2="520" y2="70"/>
+    <line x1="520" y1="70" x2="760" y2="180"/><line x1="760" y1="180" x2="1010" y2="90"/>
+    <line x1="300" y1="170" x2="430" y2="330"/><line x1="430" y1="330" x2="700" y2="380"/>
+    <line x1="700" y1="380" x2="760" y2="180"/><line x1="700" y1="380" x2="980" y2="320"/>
+    <line x1="980" y1="320" x2="1010" y2="90"/><line x1="90" y1="80" x2="150" y2="340"/>
+    <line x1="150" y1="340" x2="430" y2="330"/><line x1="1010" y1="90" x2="1140" y2="240"/>
+    <line x1="1140" y1="240" x2="980" y2="320"/>
+    <circle cx="90" cy="80" r="4"/><circle cx="300" cy="170" r="5"/>
+    <circle cx="520" cy="70" r="4"/><circle cx="760" cy="180" r="6" class="pulse"/>
+    <circle cx="1010" cy="90" r="4"/><circle cx="430" cy="330" r="5"/>
+    <circle cx="700" cy="380" r="4"/><circle cx="980" cy="320" r="5" class="pulse"/>
+    <circle cx="150" cy="340" r="4"/><circle cx="1140" cy="240" r="4"/>
+  </svg>
+
+  <div class="wrap">
+    <p class="status"><span class="dot-live" aria-hidden="true"></span>open to CS internships &middot; networks &amp; security</p>
+    <h1 class="name">Abdelaziz Bennaddam<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="role">Computer Science &amp; Information Security student at <strong>John Jay College</strong></p>
+    <p class="role">Aspiring <span class="hl">networking engineer</span> &middot; I like how computers connect, and how to keep those connections safe.</p>
+    <p class="meta">
+      Astoria, New York
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="mailto:abdou.bennaddam@gmail.com">abdou.bennaddam@gmail.com</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="https://github.com/aaBennaddam">github.com/aaBennaddam</a>
+      <span class="sep" aria-hidden="true">|</span>
+      English &middot; French &middot; Arabic
+    </p>
+    <nav aria-label="Portfolio sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#goal">My Goal</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="packet">
+      <div class="packet-top">
+        <p><b>How a packet travels.</b> This is the part of computer science I want to work in. Press the button and follow one packet on its trip.</p>
+        <button class="send-btn" id="sendPacket" type="button">send packet &rarr;</button>
+      </div>
+      <div class="route">
+        <div class="route-track" aria-hidden="true"></div>
+        <div class="route-fill" id="routeFill" aria-hidden="true"></div>
+        <ol class="route-nodes" id="routeNodes">
+          <li><span class="node" aria-hidden="true"></span>device</li>
+          <li><span class="node" aria-hidden="true"></span>switch</li>
+          <li><span class="node" aria-hidden="true"></span>router</li>
+          <li><span class="node" aria-hidden="true"></span>server</li>
+        </ol>
+      </div>
+      <p class="packet-log" id="packetLog" aria-live="polite">$ ready — no packet sent yet</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p class="lede">I am a Computer Science &amp; Information Security student at John Jay College, and I want to become a networking engineer. I am looking for a CS internship where I can learn more about computer networks and security. I like programming, solving problems step by step, and learning how computers work and connect — from algorithms and code down to the systems, networks, and security underneath.</p>
+    <p>Before and during my studies, I worked in recruitment and customer service. That work taught me how to communicate with people, manage my time, and stay calm and work hard under pressure. I bring the same habits to my classes, to programming, and to troubleshooting: I stay patient, I check one step at a time, and I finish what I start.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <h3>MIPS Temperature Sensor Program</h3>
+      <p class="kind">computer architecture &middot; MIPS assembly</p>
+      <p>I wrote a MIPS assembly program that works with temperature readings from a sensor. The program reads 12 temperatures, converts them from Celsius to Fahrenheit, and then reports the average, the maximum, the minimum, and how many readings look like anomalies.</p>
+
+      <div class="unit-toggle" role="group" aria-label="Temperature unit">
+        <button type="button" id="unitC" aria-pressed="true">&deg;C</button>
+        <button type="button" id="unitF" aria-pressed="false">&deg;F</button>
+      </div>
+
+      <div class="stats" aria-label="Program results">
+        <div class="stat"><b data-c="26&deg;C" data-f="78.8&deg;F">26&deg;C</b><span>Average</span></div>
+        <div class="stat"><b data-c="35&deg;C" data-f="95&deg;F">35&deg;C</b><span>Maximum</span></div>
+        <div class="stat"><b data-c="18&deg;C" data-f="64.4&deg;F">18&deg;C</b><span>Minimum</span></div>
+        <div class="stat"><b>3</b><span>Anomalies</span></div>
+      </div>
+
+      <ul>
+        <li>12 temperature readings processed</li>
+        <li>Celsius to Fahrenheit conversion — try the &deg;C / &deg;F buttons above</li>
+        <li>Average, maximum, and minimum calculated in assembly</li>
+        <li>Anomalies counted and reported</li>
+      </ul>
+    </article>
+
+    <article class="project">
+      <h3>How Computers Think with Logic</h3>
+      <p class="kind">Boolean algebra &amp; digital logic &middot; class presentation</p>
+      <p>I presented on Boolean algebra and digital logic — the simple rules computers use to make decisions. I explained logic gates with an everyday example: a switch and a light. The light is on or off depending on the switch, the same way a gate gives an output of 1 or 0 depending on its inputs.</p>
+      <p>The presentation covered how small true/false decisions combine to build the circuits inside a computer. Here is the same idea, working:</p>
+
+      <div class="gate-demo">
+        <p class="try">Try it: two switches, one light</p>
+        <p class="hint">Flip switch A and switch B. With AND, the light needs both switches on. With OR, one switch is enough.</p>
+        <div class="gate-row">
+          <div class="switches">
+            <div class="switch-unit">
+              <button class="switch-btn" id="switchA" type="button" aria-pressed="true" aria-label="Switch A"></button>
+              <span class="lbl">A = <span id="valA">1</span></span>
+            </div>
+            <div class="switch-unit">
+              <button class="switch-btn" id="switchB" type="button" aria-pressed="true" aria-label="Switch B"></button>
+              <span class="lbl">B = <span id="valB">1</span></span>
+            </div>
+          </div>
+          <div class="gate-pick" role="group" aria-label="Logic gate">
+            <button type="button" id="gateAnd" aria-pressed="true">AND</button>
+            <button type="button" id="gateOr" aria-pressed="false">OR</button>
+          </div>
+          <div class="gate-out">
+            <span class="led on" id="led" aria-hidden="true"></span>
+            <p class="gate-formula" id="gateFormula" aria-live="polite">A AND B = <b>1</b> &middot; light ON</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="entry">
+        <h3>Virtual Sales Assistant</h3>
+        <p>Helped customers online, answered questions, and explained products clearly. This work improved my communication and my patience with people.</p>
+      </div>
+      <div class="entry">
+        <h3>Recruitment Assistant</h3>
+        <p>Helped with recruitment tasks, communicated with candidates, and kept work organized. I learned time management and how to work with a team to finish tasks on time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="entry">
+        <h3>John Jay College</h3>
+        <p class="where">Computer Science &amp; Information Security</p>
+        <p>Coursework includes algorithms, computer architecture, and ethics and information technology.</p>
+      </div>
+      <div class="entry">
+        <h3>Guttman Community College</h3>
+        <p class="where">Associate degree</p>
+        <p>Associate degree in Information Technology.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div>
+        <h3>Technical</h3>
+        <ul class="chips">
+          <li class="mono">TCP/IP</li>
+          <li>Computer networks</li>
+          <li>Basic network troubleshooting</li>
+          <li class="mono">C++</li>
+          <li class="mono">Python</li>
+          <li>Algorithms</li>
+          <li>Computer architecture and systems</li>
+          <li>Information security basics</li>
+          <li class="mono">MIPS assembly</li>
+          <li>Microsoft Office</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Personal</h3>
+        <ul class="chips">
+          <li>Communication</li>
+          <li>Teamwork</li>
+          <li>Customer service</li>
+          <li>Patience</li>
+          <li>Working under pressure</li>
+        </ul>
+      </div>
+    </div>
+    <p><strong>Languages:</strong> English, French, and Arabic.</p>
+  </section>
+
+  <section id="goal">
+    <div class="goal">
+      <h2>My Goal</h2>
+      <p class="route-line">student &rarr; CS internship &rarr; networking engineer</p>
+      <p>My goal is to become a networking engineer. I am looking for a CS internship or entry-level job in computer networks and security, where I can use my programming and problem-solving skills, learn from a real team, and grow in the field. My major combines computer science with information security, so I care about networks and systems that work well and are safe to use. I work hard, I ask questions when I do not understand, and I finish what I start.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>Astoria, New York<br>
+    <a href="mailto:abdou.bennaddam@gmail.com">abdou.bennaddam@gmail.com</a><br>
+    <a href="https://github.com/aaBennaddam">github.com/aaBennaddam</a></p>
+    <a class="email-btn" href="mailto:abdou.bennaddam@gmail.com">Send me an email</a>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Abdelaziz Bennaddam &middot; Computer Science &amp; Information Security, John Jay College &middot; Astoria, New York</p>
+    <p class="mono">packet delivered. thanks for visiting.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Packet journey ---- */
+  var sendBtn = document.getElementById("sendPacket");
+  var log = document.getElementById("packetLog");
+  var fill = document.getElementById("routeFill");
+  var nodes = document.querySelectorAll("#routeNodes li");
+  var steps = [
+    "$ packet created on your device",
+    "$ switch forwards it inside the local network",
+    "$ router sends it toward the right network",
+    "$ server received it — reply on the way back"
+  ];
+  var widths = ["0%", "33.33%", "66.66%", "100%"];
+  var busy = false;
+
+  function resetRoute() {
+    fill.style.width = "0%";
+    for (var i = 0; i < nodes.length; i++) nodes[i].classList.remove("lit");
+  }
+
+  sendBtn.addEventListener("click", function () {
+    if (busy) return;
+    busy = true;
+    sendBtn.disabled = true;
+    resetRoute();
+    var i = 0;
+    function hop() {
+      nodes[i].classList.add("lit");
+      fill.style.width = widths[i];
+      log.textContent = steps[i];
+      i++;
+      if (i < steps.length) {
+        setTimeout(hop, reduced ? 60 : 620);
+      } else {
+        setTimeout(function () {
+          log.textContent = "$ done — packet delivered, reply received";
+          sendBtn.disabled = false;
+          busy = false;
+        }, reduced ? 60 : 620);
+      }
+    }
+    setTimeout(hop, reduced ? 30 : 180);
+  });
+
+  /* ---- MIPS temperature unit toggle ---- */
+  var unitC = document.getElementById("unitC");
+  var unitF = document.getElementById("unitF");
+  var tempVals = document.querySelectorAll(".stat b[data-c]");
+  function setUnit(unit) {
+    unitC.setAttribute("aria-pressed", unit === "c" ? "true" : "false");
+    unitF.setAttribute("aria-pressed", unit === "f" ? "true" : "false");
+    for (var i = 0; i < tempVals.length; i++) {
+      tempVals[i].textContent = tempVals[i].getAttribute("data-" + unit);
+    }
+  }
+  unitC.addEventListener("click", function () { setUnit("c"); });
+  unitF.addEventListener("click", function () { setUnit("f"); });
+
+  /* ---- Logic gate demo ---- */
+  var swA = document.getElementById("switchA");
+  var swB = document.getElementById("switchB");
+  var valA = document.getElementById("valA");
+  var valB = document.getElementById("valB");
+  var gateAnd = document.getElementById("gateAnd");
+  var gateOr = document.getElementById("gateOr");
+  var led = document.getElementById("led");
+  var formula = document.getElementById("gateFormula");
+  var gate = "AND";
+
+  function pressed(btn) { return btn.getAttribute("aria-pressed") === "true"; }
+
+  function updateGate() {
+    var a = pressed(swA) ? 1 : 0;
+    var b = pressed(swB) ? 1 : 0;
+    var out = gate === "AND" ? (a && b ? 1 : 0) : (a || b ? 1 : 0);
+    valA.textContent = a;
+    valB.textContent = b;
+    led.classList.toggle("on", out === 1);
+    formula.innerHTML = "A " + gate + " B = <b>" + out + "</b> &middot; light " + (out ? "ON" : "OFF");
+  }
+  function flip(btn) {
+    btn.setAttribute("aria-pressed", pressed(btn) ? "false" : "true");
+    updateGate();
+  }
+  swA.addEventListener("click", function () { flip(swA); });
+  swB.addEventListener("click", function () { flip(swB); });
+  gateAnd.addEventListener("click", function () {
+    gate = "AND";
+    gateAnd.setAttribute("aria-pressed", "true");
+    gateOr.setAttribute("aria-pressed", "false");
+    updateGate();
+  });
+  gateOr.addEventListener("click", function () {
+    gate = "OR";
+    gateOr.setAttribute("aria-pressed", "true");
+    gateAnd.setAttribute("aria-pressed", "false");
+    updateGate();
+  });
+  updateGate();
+})();
+</script>
+</body>
+</html>
